@@ -1132,7 +1132,7 @@ function runPractice(title,items,back,opt={}){
    if(!ok)addWrong({id:it.id,q});else if(it.fromWrong){ST.wrong=ST.wrong.filter(w=>strip(w.q.q)!==strip(q.q));save()}
    sfx(ok?'ok':'no');if(window.CHEERS)CHEERS.fx(ok,combo,document.querySelector('.opt.wrong')||document.querySelector('.opt.right')||document.querySelector('input[name=a]'));else if(ok&&(combo%5===0))fx(60);
    const last=opt.tower?(score>=N||hearts<=0):(i+1>=N||(opt.heartsEnd&&hearts<=0));
-   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="masc"><div style="text-align:center">${window.CHEERS?CHEERS.sayHTML(ok):''}<div class="face" style="font-size:40px">${ok?PET():'🤗'}</div></div><div><b style="font-size:19px">${window.CHEERS?CHEERS.line(ok,{combo,twin:it.twin,hint:HINT,ms:Date.now()-t0}):(ok?pick(PRAISE):pick(CHEER))}</b> ${ok?(combo>=3?`<span class="tag no">🔥 Chuỗi ${combo}!</span>`:''):'Đáp án đúng: <b>'+ansText(q)+'</b>'} ${extra}</div></div><div class="ex">${solHTML(q,it.id)}</div>${errHTML(ek)}${tw?'<div style="margin-top:6px">🔁 Câu tiếp theo là <b>câu sinh đôi</b> cùng dạng – làm đúng để sửa lỗi nhé!</div>':''}</div><button class="btn g" id="nx" style="margin-top:12px">${last?'Xem kết quả 🏁':'Câu tiếp →'}</button>`;
+   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="masc"><div style="text-align:center"><div class="mk ${ok?'mk-ok':'mk-no'}">${ok?'✓':'✗'}</div></div><div><span class="mk-t ${ok?'mk-ok':'mk-no'}">${ok?'ĐÚNG RỒI':'CHƯA ĐÚNG'}</span>${window.CHEERS?CHEERS.sayHTML(ok):''}<br><b style="font-size:19px">${window.CHEERS?CHEERS.line(ok,{combo,twin:it.twin,hint:HINT,ms:Date.now()-t0}):(ok?pick(PRAISE):pick(CHEER))}</b> ${ok?(combo>=3?`<span class="tag no">🔥 Chuỗi ${combo}!</span>`:''):'Đáp án đúng: <b>'+ansText(q)+'</b>'} ${extra}</div></div><div class="ex">${solHTML(q,it.id)}</div>${errHTML(ek)}${tw?'<div style="margin-top:6px">🔁 Câu tiếp theo là <b>câu sinh đôi</b> cùng dạng – làm đúng để sửa lỗi nhé!</div>':''}</div><button class="btn g" id="nx" style="margin-top:12px">${last?'Xem kết quả 🏁':'Câu tiếp →'}</button>`;
    $('#nx').onclick=next;if(!TOUCH)$('#nx').focus();else $('#nx').scrollIntoView({behavior:'smooth',block:'nearest'})};
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(answered)return;const ok=+b.dataset.i===correctIdx(q);document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===correctIdx(q))x.classList.add('right')});if(!ok)b.classList.add('wrong');finish(ok,'',q.type==='mc'?q.opts[+b.dataset.i]:'')});
   const inp=document.querySelector('input[name=a]');
@@ -2792,13 +2792,13 @@ nav();if(ST.profile)home();else setup();
           try { var g0 = init(); if (g0 && S[id] && S[id].t) g0.lastT = S[id].t; } catch (e) {}
           snd('ok'); boom(40);
           box.classList.add('gm-ok');
-          fb.innerHTML = '<div class="gm-yay">' + praise() + '</div>'; if (window.CHEERS) CHEERS.fx(true, typeof combo !== 'undefined' ? combo : 0, box);
+          fb.innerHTML = '<div class="gm-yay"><span class="mk mk-ok mk-s">✓</span> ' + praise() + '</div>'; if (window.CHEERS) CHEERS.fx(true, typeof combo !== 'undefined' ? combo : 0, box);
           setTimeout(function () { finish(true); }, 950);
         } else {
           snd('no');
           box.classList.remove('gm-shk'); void box.offsetWidth; box.classList.add('gm-shk'); if (window.CHEERS) CHEERS.fx(false, 0, box);
           fb.innerHTML = (note ? '<div class="gm-ex">⚠️ ' + note + '</div>' : '') +
-            '<div style="font-weight:800;color:#e11d48">' + esc(cheer()) + '</div>' +
+            '<div style="font-weight:800;color:#e11d48"><span class="mk mk-no mk-s">✗</span> CHƯA ĐÚNG · ' + esc(cheer()) + '</div>' +
             (typeof solHTML === 'function' ? solHTML(q, id) : '<div class="gm-ex">💡 <b>Đáp án:</b> ' + ansTxt(q) + (q.ex ? '<br>' + q.ex : '') + '</div>') +
             '<div style="text-align:center"><button type="button" class="gm-btn gm-g gm-got">👍 Hiểu rồi</button></div>';
           fb.querySelector('.gm-got').onclick = function () { finish(false); };
@@ -5945,8 +5945,8 @@ G.MINI = MINI;
     '.ch-b{position:fixed;left:50%;top:38%;z-index:9999;pointer-events:none;text-align:center;will-change:transform,opacity}',
     '.ch-b b{display:block;padding:10px 26px;background:linear-gradient(#ffd54a,#ff9a2e);color:#3a2600;border:4px solid ' + K + ';border-radius:12px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 ' + K + ';font:900 clamp(30px,7vw,54px)/1.1 "Baloo 2",system-ui,sans-serif}',
     '.ch-b span{display:inline-block;margin-top:8px;padding:4px 14px;background:#2f2a48;color:#fff;border:3px solid ' + K + ';border-radius:8px;font:800 20px/1.2 "Baloo 2",system-ui,sans-serif}',
-    '.ch-say{position:relative;display:inline-block;margin:0 0 6px;padding:3px 10px;background:#fff;border:2px solid ' + K + ';border-radius:8px;font-size:14px;font-weight:800;white-space:nowrap;animation:ch-in .35s both}',
-    '.ch-say:after{content:"";position:absolute;left:14px;bottom:-7px;width:10px;height:10px;background:#fff;border-right:2px solid ' + K + ';border-bottom:2px solid ' + K + ';transform:rotate(45deg)}',
+    '.ch-say{position:relative;display:inline-block;margin:0 0 4px;vertical-align:middle;padding:3px 10px;background:#fff;border:2px solid ' + K + ';border-radius:8px;font-size:14px;font-weight:800;white-space:nowrap;animation:ch-in .35s both}',
+    '.ch-say:after{display:none}',
     '.fb.ok .face,.gm-ok .gm-yay{animation:ch-jump .6s ease-out}',
     '@keyframes ch-in{from{opacity:0;transform:translateY(6px) scale(.8)}to{opacity:1;transform:none}}',
     '@keyframes ch-jump{0%{transform:scale(.6)}40%{transform:translateY(-12px) scale(1.15)}70%{transform:translateY(0) scale(.95)}100%{transform:none}}',
@@ -6012,7 +6012,7 @@ G.MINI = MINI;
     }
   }
   /* Bóng thoại của bạn đồng hành, gắn vào khung phản hồi */
-  function sayHTML(ok) { return '<div class="ch-say">' + petSay(ok) + '</div>'; }
+  function sayHTML(ok) { var p = ''; try { p = PET(); } catch (e) {} return '<span class="ch-say">' + p + ' ' + petSay(ok) + '</span>'; }
 
 
   /* ===== Câu hướng tới kì thi và danh hiệu Học sinh giỏi Toán ===== */
@@ -6050,6 +6050,15 @@ G.MINI = MINI;
     '.ch-gb b{color:#ffd54a}',
     '.ch-exam{margin:0 0 16px;padding:12px 14px;background:#fff8e8;border:4px solid ' + K + ';border-radius:10px;box-shadow:0 6px 0 ' + K + ';font-size:17px}',
     '.ch-exam b{color:#b45309}',
+    '.mk{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border:3px solid ' + K + ';border-radius:10px;color:#fff;font:900 36px/1 system-ui,sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),0 4px 0 ' + K + ';animation:ch-jump .5s ease-out}',
+    '.mk.mk-s{width:34px;height:34px;font-size:22px;vertical-align:middle;border-width:2px;box-shadow:0 3px 0 ' + K + '}',
+    '.mk.mk-ok{background:#16a34a}.mk.mk-no{background:#e11d48}',
+    '.mk-t{display:inline-block;margin:0 8px 4px 0;padding:2px 12px;border:2px solid ' + K + ';border-radius:8px;color:#fff;font-weight:900;font-size:17px;letter-spacing:.5px}',
+    '.mk-t.mk-ok{background:#16a34a}.mk-t.mk-no{background:#e11d48}',
+    '.fb.ok{border:3px solid #16a34a!important}.fb.no{border:3px solid #e11d48!important}',
+    '.opt.right,.opt.wrong{position:relative}',
+    '.opt.right:after,.opt.wrong:after{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid ' + K + ';border-radius:8px;color:#fff;font:900 20px/1 system-ui,sans-serif}',
+    '.opt.right:after{content:"✓";background:#16a34a}.opt.wrong:after{content:"✗";background:#e11d48}',
     '@media (max-width:520px){.ch-gb span{display:none}}'
   ].join('\n');
   (function () { var st = document.createElement('style'); st.textContent = css2; document.head.appendChild(st); })();
