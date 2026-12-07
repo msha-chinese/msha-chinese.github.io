@@ -767,8 +767,8 @@ const dueSkills=()=>Object.keys(SK).filter(id=>ST.rev[id]&&ST.rev[id].due<=today
 function roadmap(){const ord=ST.order&&ST.order.length?ST.order:TOPICS.map(t=>t.id);return ord.flatMap(t=>skillsOf(t).map(s=>s.id))}
 const nextSkill=()=>roadmap().find(id=>level(id).l<3);
 function setup(){cur='setup';nav();const P=ST.profile||{name:'',pet:'🦉',goal:20};let pet=P.pet,goal=P.goal;
- app.innerHTML=`<div class="card" style="max-width:720px;margin:0 auto"><h2>${ST.profile?'✏️ Sửa hồ sơ của em':'👋 Chào mừng em đến với Toán 5!'}</h2>
- <p class="mut">Trang này là của riêng em: mọi tiến độ được lưu ngay trên máy em đang dùng.</p>
+ app.innerHTML=`<div class="card" style="max-width:720px;margin:0 auto"><h2>${ST.profile?'✏️ Sửa hồ sơ của em':'⚔️ Chào mừng Dũng sĩ Toán học!'}</h2>
+ ${ST.profile?'':'<p class="story">Em là <b>Dũng sĩ Toán học</b>. Cùng bạn đồng hành, em đi qua <b>7 vùng đất</b>, mỗi vùng có các chặng và một <b>Trùm</b>. Thắng Trùm thì nhận trang bị. Cuối cùng, đánh bại <b>Trùm cuối</b> (đề thi) để giành <b>điểm 10</b>!</p>'}<p class="mut">Tiến độ được lưu ngay trên máy em.</p>
  <h3>1. Tên của em là gì?</h3><div class="inrow"><input id="nm" maxlength="24" placeholder="Nhập tên em" value="${esc(P.name)}" style="width:100%;max-width:380px;font-size:22px" autocomplete="off"></div>
  <h3 style="margin-top:16px">2. Chọn bạn đồng hành</h3><div class="badges" id="pets">${PETS.map(([e,n])=>`<button class="bd pk" data-p="${e}" style="cursor:pointer;font-family:inherit"><div class="i">${e}</div><b>${n}</b></button>`).join('')}</div>
  <h3 style="margin-top:16px">3. Mỗi ngày em muốn làm bao nhiêu câu?</h3><div id="goals">${[[10,'🌱 Nhẹ nhàng','10 câu ~ 10 phút'],[20,'🌿 Đều đặn','20 câu ~ 20 phút'],[30,'🌳 Chăm chỉ','30 câu ~ 30 phút'],[50,'🚀 Tăng tốc','50 câu – trước kì thi']].map(([g,a,b])=>`<button class="btn l gk" data-g="${g}">${a}<span class="mut" style="font-weight:600"> · ${b}</span></button>`).join('')}</div>
@@ -888,7 +888,7 @@ function teacher(){cur='me';nav();
 const TOOLS=[['thang','🪜','Thang đơn vị','Đổi đơn vị đo bằng cách bước lên, bước xuống'],['phay','↔️','Dấu phẩy di chuyển','× 10, : 100, × 0,1… nhìn chữ số trượt'],['truc','📏','Trục số phóng to','So sánh, làm tròn số thập phân'],['luoi','🟩','Lưới 100 ô','Phân số thập phân ↔ số thập phân'],['dattinh','🧮','Bảng đặt tính','Cộng, trừ, nhân, chia số thập phân từng bước'],['bieuthuc','🪜','Biểu thức từng bước','Chọn phép tính làm trước rồi tính'],['thuantien','✨','Tính thuận tiện','Chọn cách – viết lại – tính nhẩm'],['catghep','✂️','Cắt ghép hình','Vì sao tam giác, hình thang phải chia 2'],['tron','⭕','Hình tròn trải phẳng','Vì sao S = r × r × 3,14'],['cao','📐','Kéo đỉnh – xem chiều cao','Chiều cao của tam giác nhọn, vuông, tù'],['sodo','📊','Sơ đồ tổng – hiệu','Tìm hai số khi biết tổng và hiệu'],['tbc','🧱','San bằng – trung bình cộng','Trung bình cộng là "chia đều"']];
 const TOOL_T={t1:['bieuthuc','thuantien'],t3:['phay','truc','luoi'],t4:['thang'],t5:['dattinh','bieuthuc','thuantien','phay'],t6:['catghep','tron','cao'],t7:['sodo','tbc']};
 function toolBtns(t){return(TOOL_T[t]||[]).map(k=>{const x=TOOLS.find(y=>y[0]===k);return`<button class="btn l" onclick="go('tools','${k}')">${x[1]} ${x[2]}</button>`}).join('')}
-function tools(k){if(!k){app.innerHTML=`<h2>🧩 Đồ dùng trực quan</h2><p class="mut">Chạm, kéo, bấm để <b>nhìn thấy</b> vì sao công thức đúng. Hiểu rồi thì nhớ rất lâu!</p><div class="grid">${TOOLS.map(([k,ic,n,d])=>`<div class="card chal" style="--c:#14b8a6" onclick="go('tools','${k}')"><div class="ic">${ic}</div><h3>${n}</h3><div class="mut">${d}</div></div>`).join('')}</div>`;return}
+function tools(k){if(!k){app.innerHTML=`<h2>🧰 Kho đồ dùng</h2><p class="mut">Chạm, kéo, bấm để <b>nhìn thấy</b> vì sao công thức đúng. Hiểu rồi thì nhớ rất lâu!</p><div class="grid">${TOOLS.map(([k,ic,n,d])=>`<div class="card chal" style="--c:#14b8a6" onclick="go('tools','${k}')"><div class="ic">${ic}</div><h3>${n}</h3><div class="mut">${d}</div></div>`).join('')}</div>`;return}
  const x=TOOLS.find(y=>y[0]===k);app.innerHTML=`<button class="btn l" onclick="go('tools')">← Đồ dùng</button><h2>${x[1]} ${x[2]}</h2><div class="card" id="tw"></div>`;TOOLF[k]($('#tw'))}
 const digs=v=>num(v);
 const TOOLF={
@@ -1120,9 +1120,9 @@ const correctIdx=q=>q.type==='tf'?(q.ans?0:1):(q.ansIdx??0);
 function runPractice(title,items,back,opt={}){
  let i=0,score=0,hearts=opt.hearts||0;const res=[],xp0=ST.xp;let N=opt.total||items.length;combo=0;
  const getItem=k=>typeof items==='function'?items(k,score):items[k];
- function show(){const it=getItem(i),q=it.q,ord=orderOf(q);let answered=false;it._q=q;
+ function show(){const it=getItem(i),q=it.q,ord=orderOf(q);let answered=false;const t0=Date.now();it._q=q;
   const prog=opt.tower?`🗼 Tầng ${score+1}/${N}`:`Câu ${i+1}/${N}`;const pw=opt.tower?score/N*100:i/N*100;
-  app.innerHTML=`<div class="card"><div class="top"><b style="font-size:19px">${title}</b><span>${hearts?'❤️'.repeat(hearts)+'🤍'.repeat(opt.hearts-hearts)+' ':''}<span class="tag w" style="font-size:15px">${prog}</span> ${combo>=2?`<span class="tag no" style="font-size:15px">🔥 x${combo}</span>`:''}</span></div><div class="bar"><i style="width:${pw}%;background:linear-gradient(90deg,#a78bfa,#ff6fa8)"></i></div>
+  app.innerHTML=`<div class="card"><div class="top"><b style="font-size:19px">${title}</b><span>${hearts?'❤️'.repeat(hearts)+'🤍'.repeat(opt.hearts-hearts)+' ':''}<span class="tag w" style="font-size:15px">${prog}</span> ${combo>=2?`<span class="tag no ch-combo" style="font-size:15px">🔥 x${combo}</span>`:''}</span></div><div class="bar"><i style="width:${pw}%;background:linear-gradient(90deg,#a78bfa,#ff6fa8)"></i></div>
   <span class="tag">${SK[it.id]?SK[it.id].name:''}</span>${SK[it.id]?lvTag(SK[it.id].lv):''}${i===0&&opt.intro?opt.intro:''}${it.twin?'<span class="tag no">🔁 Câu sinh đôi – sửa lỗi vừa rồi</span>':''}<div class="q">${q.q}</div>${qHTML(q,'a',ord)}<div class="qtools"><button class="btn l sm" id="spk">🔊 Đọc đề</button><button class="btn l sm" id="hint">💡 Gợi ý</button></div><div id="hb"></div>
   ${q.type==='in'||q.type==='inf'?'<button class="btn g" id="chk" style="margin-top:12px">Kiểm tra ✓</button>':''}<div id="fb"></div>
   ${TOUCH?'':'<div class="mut" style="margin-top:10px">Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>Enter</kbd> câu tiếp</div>'}</div>
@@ -1130,9 +1130,9 @@ function runPractice(title,items,back,opt={}){
   $('#quit').onclick=()=>{kpClose();back()};HINT=0;$('#spk').onclick=()=>speak(sayQ(q));$('#hint').onclick=()=>{if(answered)return;HINT++;const t=SK[it.id];$('#hb').insertAdjacentHTML('beforeend',HINT===1?`<div class="how">💡 <b>Gợi ý 1 – cách làm:</b> ${t.how}</div>`:`<div class="how">🧠 <b>Gợi ý 2 – mẹo nhớ:</b> ${pick(TIPS[t.t])}</div>`);if(HINT>=2)$('#hint').remove();else $('#hint').textContent='💡 Gợi ý thêm (−4 XP)'};
   const finish=(ok,extra='',ch='')=>{if(answered)return;answered=true;kpClose();res.push({it,ok});const ek=ok?'':diag(it.id,q,ch,extra?1:0);logErr(ek);let tw=false;if(!ok&&Array.isArray(items)&&!opt.noTwin&&!opt.tower&&!it.twin&&SK[it.id]){items.splice(i+1,0,{id:it.id,q:genQ(it.id),twin:1});N++;tw=true}if(ok)score++;else if(opt.hearts)hearts--;record(it.id,ok);
    if(!ok)addWrong({id:it.id,q});else if(it.fromWrong){ST.wrong=ST.wrong.filter(w=>strip(w.q.q)!==strip(q.q));save()}
-   sfx(ok?'ok':'no');if(ok&&(combo%5===0))fx(60);
+   sfx(ok?'ok':'no');if(window.CHEERS)CHEERS.fx(ok,combo,document.querySelector('.opt.wrong')||document.querySelector('.opt.right')||document.querySelector('input[name=a]'));else if(ok&&(combo%5===0))fx(60);
    const last=opt.tower?(score>=N||hearts<=0):(i+1>=N||(opt.heartsEnd&&hearts<=0));
-   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="masc"><div class="face" style="font-size:40px">${ok?PET():'🤗'}</div><div><b style="font-size:19px">${ok?pick(PRAISE):pick(CHEER)}</b> ${ok?(combo>=3?`<span class="tag no">🔥 Chuỗi ${combo}!</span>`:''):'Đáp án đúng: <b>'+ansText(q)+'</b>'} ${extra}</div></div><div class="ex">${solHTML(q,it.id)}</div>${errHTML(ek)}${tw?'<div style="margin-top:6px">🔁 Câu tiếp theo là <b>câu sinh đôi</b> cùng dạng – làm đúng để sửa lỗi nhé!</div>':''}</div><button class="btn g" id="nx" style="margin-top:12px">${last?'Xem kết quả 🏁':'Câu tiếp →'}</button>`;
+   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="masc"><div style="text-align:center">${window.CHEERS?CHEERS.sayHTML(ok):''}<div class="face" style="font-size:40px">${ok?PET():'🤗'}</div></div><div><b style="font-size:19px">${window.CHEERS?CHEERS.line(ok,{combo,twin:it.twin,hint:HINT,ms:Date.now()-t0}):(ok?pick(PRAISE):pick(CHEER))}</b> ${ok?(combo>=3?`<span class="tag no">🔥 Chuỗi ${combo}!</span>`:''):'Đáp án đúng: <b>'+ansText(q)+'</b>'} ${extra}</div></div><div class="ex">${solHTML(q,it.id)}</div>${errHTML(ek)}${tw?'<div style="margin-top:6px">🔁 Câu tiếp theo là <b>câu sinh đôi</b> cùng dạng – làm đúng để sửa lỗi nhé!</div>':''}</div><button class="btn g" id="nx" style="margin-top:12px">${last?'Xem kết quả 🏁':'Câu tiếp →'}</button>`;
    $('#nx').onclick=next;if(!TOUCH)$('#nx').focus();else $('#nx').scrollIntoView({behavior:'smooth',block:'nearest'})};
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(answered)return;const ok=+b.dataset.i===correctIdx(q);document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===correctIdx(q))x.classList.add('right')});if(!ok)b.classList.add('wrong');finish(ok,'',q.type==='mc'?q.opts[+b.dataset.i]:'')});
   const inp=document.querySelector('input[name=a]');
@@ -1141,7 +1141,7 @@ function runPractice(title,items,back,opt={}){
  function next(){i++;const end=opt.tower?(score>=N||hearts<=0):(i>=N||(opt.heartsEnd&&hearts<=0));if(end)done();else{show();window.scrollTo({top:0,behavior:'smooth'})}}
  function done(){document.onkeydown=null;kpClose();updateRev(res);if(opt.onDone)opt.onDone({score,res,hearts});
   const tot=opt.tower?N:N,p=score/tot,st=p>=.9?3:p>=.7?2:p>=.4?1:0,gx=ST.xp-xp0;if(st>=2){fx();sfx('win')}
-  const msg=opt.tower?(score>=N?'🏆 Em đã chinh phục đỉnh tháp!':`Em leo được ${score} tầng. Thử lại để lên cao hơn nhé!`):p===1?'🏆 Xuất sắc! Đúng tất cả!':p>=.8?'🌟 Rất tốt! Cố thêm chút nữa là tuyệt đối.':p>=.5?'💪 Khá rồi! Xem lại lời giải các câu sai nhé.':'📖 Đọc lại "Cách làm" rồi luyện lại nhé – Cú Mèo tin em!';
+  const msg=opt.tower?(score>=N?'🏆 Em đã chinh phục đỉnh tháp!':`Em leo được ${score} tầng. Thử lại để lên cao hơn nhé!`):window.CHEERS?CHEERS.result(p,{wrong:tot-score}):p===1?'🏆 Xuất sắc! Đúng tất cả!':p>=.8?'🌟 Rất tốt! Cố thêm chút nữa là tuyệt đối.':p>=.5?'💪 Khá rồi! Xem lại lời giải các câu sai nhé.':'📖 Đọc lại "Cách làm" rồi luyện lại nhé – Cú Mèo tin em!';
   app.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:64px">${st===3?'🏆':st===2?PET():st===1?'🐥':'🤗'}</div><div class="stars" style="font-size:44px">${stars(st)}</div><div class="big">${opt.tower?`Tầng ${score}`:`${score}/${N}`}</div><p style="font-size:19px">${msg}</p><p><span class="tag w" style="font-size:16px">+${gx} XP</span></p>
   ${opt.noAgain?'':'<button class="btn o" id="again">Chơi tiếp lượt mới 🔄</button>'}<button class="btn l" id="bk">Quay lại</button></div>
   ${res.filter(r=>!r.ok).length?`<div class="card"><h3>📖 Xem lại câu sai</h3>${res.filter(r=>!r.ok).map(r=>`<div class="eq wrong"><div>${r.it._q.q}</div><div>Đáp án: <b>${ansText(r.it._q)}</b></div>${solHTML(r.it._q,r.it.id)}</div>`).join('')}</div>`:''}`;
@@ -1183,7 +1183,7 @@ function memo(){cur='chal';nav();const pairs=[],used=new Set();for(const p of sh
   app.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:64px">🧠</div><div class="big">${moves} lượt</div><p style="font-size:19px">Hoàn thành trong ${s} giây! ${rec?'<b>Kỷ lục mới!</b>':''} <span class="tag w">+30 XP</span></p><h3>Các cặp em vừa ghép:</h3><div class="grid">${pairs.map(p=>`<div class="eq right" style="text-align:center;font-size:19px">${p[0]} ⟷ ${p[1]}</div>`).join('')}</div><button class="btn o" onclick="memo()">Chơi lại 🔄</button><button class="btn l" onclick="go('chal')">← Thử thách khác</button></div>`}}
 
 // ================= SỔ LỖI SAI =================
-function wrong(){app.innerHTML=`<h2>❗ Sổ lỗi sai</h2><div class="card">${ST.wrong.length?`<div class="masc"><div class="face">${PET()}</div><div class="bubble">Em có <b>${ST.wrong.length}</b> câu sai đang chờ. Làm lại đúng thì câu đó sẽ bay khỏi sổ!</div></div><p><button class="btn o" onclick="runPractice('Ôn lại câu sai',ST.wrong.slice(0,20).map(x=>({id:x.id,q:x.q,fromWrong:1})),()=>go('wrong'))">Làm lại ${Math.min(20,ST.wrong.length)} câu sai</button><button class="btn l" onclick="runPractice('Luyện câu mới cùng dạng',[...new Set(ST.wrong.map(x=>x.id))].slice(0,10).map(id=>({id,q:genQ(id)})),()=>go('wrong'))">Luyện câu MỚI cùng dạng</button><button class="btn r" onclick="if(confirm('Xóa toàn bộ sổ lỗi sai?')){ST.wrong=[];save();wrong()}">Xóa sổ</button></p>
+function wrong(){app.innerHTML=`<h2>🩹 Sổ lỗi sai</h2><div class="card">${ST.wrong.length?`<div class="masc"><div class="face">${PET()}</div><div class="bubble">Em có <b>${ST.wrong.length}</b> câu sai đang chờ. Làm lại đúng thì câu đó sẽ bay khỏi sổ!</div></div><p><button class="btn o" onclick="runPractice('Ôn lại câu sai',ST.wrong.slice(0,20).map(x=>({id:x.id,q:x.q,fromWrong:1})),()=>go('wrong'))">Làm lại ${Math.min(20,ST.wrong.length)} câu sai</button><button class="btn l" onclick="runPractice('Luyện câu mới cùng dạng',[...new Set(ST.wrong.map(x=>x.id))].slice(0,10).map(id=>({id,q:genQ(id)})),()=>go('wrong'))">Luyện câu MỚI cùng dạng</button><button class="btn r" onclick="if(confirm('Xóa toàn bộ sổ lỗi sai?')){ST.wrong=[];save();wrong()}">Xóa sổ</button></p>
  ${ST.wrong.slice(0,30).map(x=>`<div class="eq"><span class="tag">${SK[x.id]?SK[x.id].name:''}</span><div>${x.q.q}</div><div class="mut">Đáp án đúng: <b>${ansText(x.q)}</b></div></div>`).join('')}`:'<div class="masc"><div class="face">'+PET()+'</div><div class="bubble">🎉 Sổ lỗi sai đang trống. Giỏi lắm! Luyện thêm để giữ phong độ nhé.</div></div>'}</div>`}
 
 // ================= ĐỀ THI THỬ =================
@@ -1226,7 +1226,7 @@ function printExam(fxi){const FX=fxi!=null?FIXED[fxi]:null,E=FX?FX.items:buildEx
  app.querySelectorAll('input').forEach(i=>{i.replaceWith(Object.assign(document.createElement('span'),{textContent:'Đáp số: ……………………'}))})}
 
 // ================= SỔ TAY =================
-function formula(){app.innerHTML=`<div class="top"><h2>📒 Sổ tay kiến thức – công thức</h2><button class="btn l noprint" onclick="window.print()">🖨 In sổ tay</button></div>${TOPICS.map(t=>`<div class="card"><h3>${t.ic} ${t.name}</h3><div class="theory">${t.theory}</div><h4>🧠 Mẹo nhớ</h4><ul class="tips">${TIPS[t.id].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+function formula(){app.innerHTML=`<div class="top"><h2>📜 Sổ tay Dũng sĩ</h2><button class="btn l noprint" onclick="window.print()">🖨 In sổ tay</button></div>${TOPICS.map(t=>`<div class="card"><h3>${t.ic} ${t.name}</h3><div class="theory">${t.theory}</div><h4>🧠 Mẹo nhớ</h4><ul class="tips">${TIPS[t.id].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
  <div class="card"><h3>⚠️ 12 lỗi hay mất điểm</h3><ol>
  <li>Viết 5 m 7 cm = 5,7 m (đúng: <b>5,07 m</b>).</li><li>Cho rằng số có nhiều chữ số thập phân hơn thì lớn hơn (0,5 &gt; 0,456).</li><li>Cộng/trừ STP không thẳng dấu phẩy.</li><li>Nhân STP quên đếm đủ chữ số thập phân ở <b>cả hai</b> thừa số.</li><li>Nhầm × 0,1 với × 10 (× 0,1 là dời sang <b>trái</b>).</li><li>Cộng phân số bằng cách cộng tử với tử, mẫu với mẫu.</li><li>Quên rút gọn phân số ở kết quả.</li><li>Đổi đơn vị diện tích dời 1 chữ số thay vì <b>2 chữ số</b>; quên 1 ha = 10 000 m².</li><li>Diện tích tam giác, hình thang quên <b>chia 2</b>.</li><li>Chu vi hình tròn dùng r × 3,14; diện tích dùng d × d × 3,14.</li><li>Đáy và chiều cao khác đơn vị mà không đổi.</li><li>3 giờ 18 phút viết thành 3,18 giờ (đúng: <b>3,3 giờ</b>).</li></ol></div>`}
 
@@ -2792,11 +2792,11 @@ nav();if(ST.profile)home();else setup();
           try { var g0 = init(); if (g0 && S[id] && S[id].t) g0.lastT = S[id].t; } catch (e) {}
           snd('ok'); boom(40);
           box.classList.add('gm-ok');
-          fb.innerHTML = '<div class="gm-yay">' + praise() + '</div>';
+          fb.innerHTML = '<div class="gm-yay">' + praise() + '</div>'; if (window.CHEERS) CHEERS.fx(true, typeof combo !== 'undefined' ? combo : 0, box);
           setTimeout(function () { finish(true); }, 950);
         } else {
           snd('no');
-          box.classList.remove('gm-shk'); void box.offsetWidth; box.classList.add('gm-shk');
+          box.classList.remove('gm-shk'); void box.offsetWidth; box.classList.add('gm-shk'); if (window.CHEERS) CHEERS.fx(false, 0, box);
           fb.innerHTML = (note ? '<div class="gm-ex">⚠️ ' + note + '</div>' : '') +
             '<div style="font-weight:800;color:#e11d48">' + esc(cheer()) + '</div>' +
             (typeof solHTML === 'function' ? solHTML(q, id) : '<div class="gm-ex">💡 <b>Đáp án:</b> ' + ansTxt(q) + (q.ex ? '<br>' + q.ex : '') + '</div>') +
@@ -5803,6 +5803,271 @@ G.MINI = MINI;
       return r;
     };
   }
+})();
+
+</script>
+<script>/* game/theme.js */
+/* theme.js – một giao diện + một câu chuyện cho mọi màn:
+   khối viền đậm như game (giống VX), đầu trang là Dũng sĩ + vùng đất đang đi. Chỉ đổi giao diện, không đổi nội dung toán. */
+(function () {
+  var K = '#211d33';
+  var css = [
+    'body{--bg:#dff3ff;--line:#cfc6ea;background:linear-gradient(#bfe6ff,#e8f7ff 420px,#f3fbff) fixed}',
+    'header{border-bottom:4px solid ' + K + '}',
+    '.logo{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:#fff8e8;border:3px solid ' + K + ';border-radius:8px;box-shadow:0 3px 0 ' + K + ';overflow:hidden;font-size:30px}',
+    '.logo svg{width:40px;height:40px}',
+    '.chips span{background:#2f2a48;border:2px solid ' + K + ';border-radius:8px;box-shadow:0 3px 0 ' + K + '}',
+    'nav button{border:3px solid ' + K + ';border-radius:8px;background:#5b3fc4;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 3px 0 ' + K + '}',
+    'nav button.on{background:#ffc83d;color:#3a2600;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 3px 0 ' + K + '}',
+    '.card{background:#fff8e8;border:4px solid ' + K + ';border-radius:10px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06),0 6px 0 ' + K + '}',
+    '.card .card{box-shadow:0 4px 0 ' + K + ';border-width:3px;background:#fff}',
+    '#app>h2,main>h2{display:flex;align-items:center;gap:8px;background:#2f2a48;color:#fff;border:4px solid ' + K + ';border-radius:10px;padding:8px 14px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 5px 0 ' + K + ';font-size:24px;text-shadow:0 2px 0 rgba(0,0,0,.3)}',
+    '.btn{border:3px solid ' + K + ';border-radius:8px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35),0 5px 0 ' + K + '!important;text-shadow:0 2px 0 rgba(0,0,0,.2)}',
+    '.btn.o,.btn.l,.btn.r{text-shadow:none}',
+    '.btn.l{background:#fff;color:#4b2fb0}',
+    '.btn:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 0 ' + K + '!important}',
+    '.opt{border:3px solid ' + K + ';border-radius:10px;box-shadow:0 4px 0 ' + K + '}',
+    '.opt:active:not(:disabled){box-shadow:0 1px 0 ' + K + '}',
+    '.opt b{border:2px solid ' + K + ';border-radius:6px}',
+    '.opt.sel{border-color:' + K + ';box-shadow:0 4px 0 ' + K + ';background:#efe6ff}',
+    '.opt.right{border-color:' + K + ';box-shadow:0 4px 0 #15803d}',
+    '.opt.wrong{border-color:' + K + ';box-shadow:0 4px 0 #be123c}',
+    'input,select,textarea{border:3px solid ' + K + '!important;border-radius:8px!important}',
+    '.formula{border:2px solid ' + K + ';border-radius:8px;background:#eaf6ff}',
+    '.bd{border:3px solid ' + K + '!important;border-radius:10px!important;box-shadow:0 4px 0 ' + K + '}',
+    '.story{background:#2f2a48;color:#fff;border:3px solid ' + K + ';border-radius:10px;padding:10px 14px;box-shadow:0 4px 0 ' + K + ';font-size:18px}',
+    '.story b{color:#ffd54a}',
+    '.th-land{display:block;opacity:.95}',
+    '@media (max-width:520px){#app>h2,main>h2{font-size:21px}}'
+  ].join('\n');
+  function inject() {
+    if (document.getElementById('th-css')) return;
+    var st = document.createElement('style'); st.id = 'th-css'; st.textContent = css; document.head.appendChild(st);
+  }
+  /* Vùng đất đang đi: vùng đầu tiên chưa thắng Trùm */
+  function land() {
+    try {
+      var L = landsData(), n = L.length;
+      for (var i = 0; i < n; i++) {
+        var t = L[i], b = (ST.boss || {})[t.id];
+        if (!(b >= 8)) return { i: i + 1, n: n, name: (TOPICS.find(function (x) { return x.id === t.id; }) || {}).name || '' };
+      }
+      return { i: n, n: n, done: 1 };
+    } catch (e) { return null; }
+  }
+  function head() {
+    try {
+      var lg = document.getElementById('logo'), sb = document.getElementById('sub');
+      if (lg && window.GM && GM.heroSVG && ST.profile) { var h = GM.heroSVG(40); if (h) lg.innerHTML = h; }
+      if (sb && ST.profile) {
+        var l = land();
+        sb.textContent = 'Dũng sĩ ' + NAME() + (l ? (l.done ? ' · Đã qua 7 vùng đất → Trùm cuối!' : ' · Vùng đất ' + l.i + '/' + l.n + ': ' + l.name) : '');
+      }
+    } catch (e) {}
+  }
+  inject();
+  if (typeof chips === 'function' && !chips.__th) {
+    var _c = chips; window.chips = chips = function () { var r = _c.apply(this, arguments); head(); return r; }; chips.__th = 1;
+  }
+  window.THEME = { head: head, land: land };
+  head();
+})();
+
+</script>
+<script>/* game/cheer.js */
+/* cheer.js – câu động viên + hiệu ứng phản hồi cho mọi câu hỏi (luyện tập, Trùm, game, đố nhanh).
+   Câu ngắn, hợp tiểu học, theo câu chuyện Dũng sĩ; sai thì nhẹ nhàng, chỉ đường sửa. Hiệu ứng chỉ dùng transform/opacity. */
+(function () {
+  var pk = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var nm = function () { try { return NAME(); } catch (e) { return 'em'; } };
+  var pn = function () { try { return PETN(); } catch (e) { return 'Bạn đồng hành'; } };
+  var calm = function () {
+    try { if (ST.calm) return true; } catch (e) {}
+    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
+
+  /* ===== Kho câu ===== */
+  var OK = ['Chính xác! 🎯', 'Giỏi quá! 🌟', 'Chuẩn luôn! ✨', 'Chí mạng! ⚔️', 'Quá đỉnh! 🏆',
+    'Đúng rồi, {n}! 🎉', 'Siêu ghê! 🚀', 'Trúng phóc! 🎯', 'Hay lắm! 👏', '+1 gạch điểm 10! 🧱',
+    'Xuất sắc! 🥇', 'Tuyệt cú mèo! 😺', 'Đỉnh của chóp! 🔝', 'Thiên tài nhí! 🧠', 'Quá xịn! 😎',
+    'Mắt thần! 👁️', 'Não siêu tốc! ⚡', 'Một phát ăn ngay! 🎯', 'Toán gia tương lai! 🎓', 'Ghi bàn! ⚽',
+    'Thần đồng đây rồi! ✨', 'Cừ khôi! 💎', '{n} số 1! 🥇', 'Bậc thầy toán! 🧙', 'Ăn điểm! 💯',
+    'Hạ gục! 🥊', 'Lên level! 🆙', 'Nhặt được kim cương! 💎', 'Tuyệt vời ông mặt trời! ☀️', 'Đúng không trượt! 🎳',
+    'Chất lừ! 🔥', 'Giỏi hết nấc! 📈', 'Quá chuẩn! 👌', 'Vỗ tay nào! 👏👏', 'Ngôi sao sáng! ⭐'];
+  var FAST = ['Nhanh như chớp! ⚡', 'Siêu tốc! 🚀', 'Tia chớp toán học! ⚡', 'Nhanh hơn tên lửa! 🚀', 'Chưa kịp chớp mắt! 😮', 'Phản xạ đỉnh! 🏎️'];
+  var BACK = ['Sửa được rồi! 💪', 'Lần này chuẩn! 🙌', 'Đứng dậy mạnh hơn! 🦸', 'Phục thù thành công! ⚔️', 'Học nhanh ghê! 🌟'];
+  var TWIN = ['Hạ lỗi cũ! 🩹💪', 'Sửa xong 1 lỗi! 🎯', 'Lỗi bay màu! 💨', 'Bắt bài rồi! 🕵️'];
+  var HINT = ['Gợi ý hay ghê! 💡', 'Biết hỏi là giỏi! 💡', 'Hiểu bài rồi đó! 📖'];
+  var NO = ['Suýt đúng! 👀', 'Không sao đâu! 🛡️', 'Xem lời giải nhé! 🔍', 'Câu sau nhé! 🤗', 'Sai để nhớ lâu! 🌱'];
+  var NO2 = ['Đọc chậm lại nhé 🐢', 'Bấm 💡 Gợi ý nhé!', 'Hít thở, làm tiếp! 🌬️'];
+  var STREAK = { 3: ['🔥 Chuỗi 3!', 'Đang nóng tay!'], 5: ['⚡ Chuỗi 5!', 'Không ai cản nổi!'], 7: ['🌪️ Chuỗi 7!', 'Siêu tập trung!'],
+    10: ['👑 Chuỗi 10!', 'Huyền thoại!'], 15: ['🐉 Chuỗi 15!', 'Rồng toán!'], 20: ['🌌 Chuỗi 20!', 'Vô địch!'] };
+  var SOUND = { '🦉': 'Hú hú!', '🐱': 'Meo meo!', '🐶': 'Gâu gâu!', '🐰': 'Hí hí!', '🦊': 'Ư ứ!', '🐼': 'Ò ó!', '🐧': 'Quác quác!', '🦄': 'Hí ii!' };
+
+  function fill(s) { return s.replace('{n}', nm()).replace('{p}', pn()); }
+  var miss = 0;
+
+  /* ctx: {combo, twin, hint, ms} */
+  function line(ok, ctx) {
+    ctx = ctx || {};
+    if (ok) {
+      var s;
+      if (ctx.twin) s = pk(TWIN);
+      else if (miss > 0) s = pk(BACK);
+      else if (ctx.ms && ctx.ms < 7000) s = pk(FAST);
+      else if (ctx.hint) s = pk(HINT);
+      else s = pk(OK);
+      miss = 0; return fill(s);
+    }
+    miss++;
+    return fill(miss >= 2 ? pk(NO2) : pk(NO));
+  }
+  function petSay(ok) {
+    var p = '🐶'; try { p = PET(); } catch (e) {}
+    return ok ? (SOUND[p] || 'Yeah!') + ' ' + pk(['Giỏi!', 'Tuyệt!', 'Đỉnh!', 'Hoan hô!', 'Yêu em!', 'Siêu quá!', 'Cừ ghê!', 'Nhảy múa nào!', 'Tự hào ghê!']) : pk(['Cố lên!', 'Mình ở đây!', 'Thử lại nhé!']);
+  }
+  /* Lời kết sau một lượt: theo tỉ lệ đúng */
+  function result(p, ctx) {
+    ctx = ctx || {};
+    var n = nm(), w = ctx.wrong || 0;
+    if (p >= 1) return pk(['🏆 Tuyệt đối!', '🏆 Đúng hết! ' + n + ' đỉnh quá!', '👑 Hoàn hảo!', '💯 Không sai câu nào!', '🥇 Nhà vô địch!', '🌟 Siêu sao toán học!']);
+    if (p >= .8) return pk(['🌟 Rất giỏi! Sửa nốt ' + w + ' câu nhé.', '🌟 Sắp tuyệt đối rồi!', '🔥 Phong độ cao!', '🎉 Giỏi lắm ' + n + '!']);
+    if (p >= .5) return pk(['💪 Khá lắm! Xem lại câu sai nhé.', '💪 Qua nửa đường rồi!', '📈 Đang tiến bộ!', '🚀 Cố thêm chút nữa!']);
+    return pk(['🌱 Xem lời giải, chơi lại nhé!', '🤗 ' + pn() + ' tin em!']);
+  }
+  function resultFull(p, ctx) { var g = ''; try { g = goalLine(); } catch (e) {} return result(p, ctx) + (g ? '<br><span style="display:inline-block;margin-top:6px;font-size:17px;color:#4b2fb0">' + g + '</span>' : ''); }
+
+  /* ===== Hiệu ứng ===== */
+  var K = '#211d33';
+  var css = [
+    '.ch-p{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;width:12px;height:12px;border:2px solid ' + K + ';border-radius:2px;will-change:transform,opacity}',
+    '.ch-f{position:fixed;z-index:9998;pointer-events:none;font:900 22px/1 "Baloo 2",system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 ' + K + ',0 0 6px ' + K + ';will-change:transform,opacity;white-space:nowrap}',
+    '.ch-b{position:fixed;left:50%;top:38%;z-index:9999;pointer-events:none;text-align:center;will-change:transform,opacity}',
+    '.ch-b b{display:block;padding:10px 26px;background:linear-gradient(#ffd54a,#ff9a2e);color:#3a2600;border:4px solid ' + K + ';border-radius:12px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 ' + K + ';font:900 clamp(30px,7vw,54px)/1.1 "Baloo 2",system-ui,sans-serif}',
+    '.ch-b span{display:inline-block;margin-top:8px;padding:4px 14px;background:#2f2a48;color:#fff;border:3px solid ' + K + ';border-radius:8px;font:800 20px/1.2 "Baloo 2",system-ui,sans-serif}',
+    '.ch-say{position:relative;display:inline-block;margin:0 0 6px;padding:3px 10px;background:#fff;border:2px solid ' + K + ';border-radius:8px;font-size:14px;font-weight:800;white-space:nowrap;animation:ch-in .35s both}',
+    '.ch-say:after{content:"";position:absolute;left:14px;bottom:-7px;width:10px;height:10px;background:#fff;border-right:2px solid ' + K + ';border-bottom:2px solid ' + K + ';transform:rotate(45deg)}',
+    '.fb.ok .face,.gm-ok .gm-yay{animation:ch-jump .6s ease-out}',
+    '@keyframes ch-in{from{opacity:0;transform:translateY(6px) scale(.8)}to{opacity:1;transform:none}}',
+    '@keyframes ch-jump{0%{transform:scale(.6)}40%{transform:translateY(-12px) scale(1.15)}70%{transform:translateY(0) scale(.95)}100%{transform:none}}',
+    '.ch-combo{display:inline-block;animation:ch-pulse .9s ease-in-out infinite}',
+    '@keyframes ch-pulse{50%{transform:scale(1.15)}}',
+    'body.calm .ch-p,body.calm .ch-f,body.calm .ch-b{display:none}'
+  ].join('\n');
+  function inject() { if (document.getElementById('ch-css')) return; var s = document.createElement('style'); s.id = 'ch-css'; s.textContent = css; document.head.appendChild(s); }
+  function center(el) {
+    if (el && el.getBoundingClientRect) { var r = el.getBoundingClientRect(); if (r.width) return [r.left + r.width / 2, r.top + r.height / 2]; }
+    return [innerWidth / 2, innerHeight * .45];
+  }
+  var COLS = ['#4fc94a', '#ffc83d', '#3a8ef0', '#ff6fa8', '#9b5cf0', '#ff9a2e'];
+  function burst(el, n) {
+    if (calm()) return; var c = center(el); n = n || 14;
+    for (var i = 0; i < n; i++) (function (i) {
+      var d = document.createElement('i'); d.className = 'ch-p'; d.style.background = COLS[i % COLS.length];
+      document.body.appendChild(d);
+      var a = Math.PI * 2 * i / n + Math.random() * .5, v = 60 + Math.random() * 70, x = Math.cos(a) * v, y = Math.sin(a) * v - 40;
+      var an = d.animate([
+        { transform: 'translate(' + c[0] + 'px,' + c[1] + 'px) rotate(0) scale(1)', opacity: 1 },
+        { transform: 'translate(' + (c[0] + x) + 'px,' + (c[1] + y) + 'px) rotate(' + (200 + i * 40) + 'deg) scale(1)', opacity: 1, offset: .6 },
+        { transform: 'translate(' + (c[0] + x * 1.15) + 'px,' + (c[1] + y + 70) + 'px) rotate(' + (360 + i * 40) + 'deg) scale(.4)', opacity: 0 }
+      ], { duration: 750 + Math.random() * 250, easing: 'cubic-bezier(.2,.7,.4,1)' });
+      an.onfinish = function () { d.remove(); };
+    })(i);
+  }
+  function float(el, txt, col) {
+    if (calm()) return; var c = center(el), d = document.createElement('div');
+    d.className = 'ch-f'; d.textContent = txt; if (col) d.style.color = col; d.style.left = c[0] + 'px'; d.style.top = c[1] + 'px';
+    document.body.appendChild(d);
+    var an = d.animate([
+      { transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 },
+      { transform: 'translate(-50%,-90%) scale(1.15)', opacity: 1, offset: .25 },
+      { transform: 'translate(-50%,-220%) scale(1)', opacity: 0 }
+    ], { duration: 1000, easing: 'ease-out' });
+    an.onfinish = function () { d.remove(); };
+  }
+  var bTimer = 0;
+  function banner(a, b) {
+    if (calm()) return;
+    var o = document.querySelector('.ch-b'); if (o) o.remove();
+    var d = document.createElement('div'); d.className = 'ch-b'; d.innerHTML = '<b>' + a + '</b>' + (b ? '<span>' + b + '</span>' : '');
+    document.body.appendChild(d);
+    var an = d.animate([
+      { transform: 'translate(-50%,-50%) scale(.3) rotate(-8deg)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(1.12) rotate(2deg)', opacity: 1, offset: .18 },
+      { transform: 'translate(-50%,-50%) scale(1) rotate(0)', opacity: 1, offset: .3 },
+      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .8 },
+      { transform: 'translate(-50%,-70%) scale(.9)', opacity: 0 }
+    ], { duration: 1400, easing: 'ease-out' });
+    an.onfinish = function () { d.remove(); };
+  }
+  /* Gọi sau mỗi câu: ok, chuỗi đúng hiện tại, phần tử vừa bấm */
+  function fx(ok, combo, el) {
+    inject();
+    if (ok) {
+      burst(el, combo >= 5 ? 20 : 12);
+      float(el, '+5 XP', '#ffd54a');
+      if (STREAK[combo]) { banner(STREAK[combo][0], STREAK[combo][1]); try { sfx('win'); } catch (e) {} }
+    } else {
+      float(el, '🛡️ Không sao!', '#fff');
+    }
+  }
+  /* Bóng thoại của bạn đồng hành, gắn vào khung phản hồi */
+  function sayHTML(ok) { return '<div class="ch-say">' + petSay(ok) + '</div>'; }
+
+
+  /* ===== Câu hướng tới kì thi và danh hiệu Học sinh giỏi Toán ===== */
+  var GOAL = ['Luyện hôm nay, 10 điểm mai sau! 🏆', 'Sai đâu sửa đó, thành giỏi! 💪', 'Mỗi ngày một chút! 🌱',
+    'Bài khó nay, bài dễ khi thi! 😎', 'Bảng vàng đang chờ em! 🏅', 'Bố mẹ sẽ tự hào lắm! 🥰',
+    'Đọc kĩ đề, thử lại nhé! 🔍', 'Học sinh giỏi là em đó! 🌟'];
+  function S() { try { return window.ROAD && ROAD.stats ? ROAD.stats() : null; } catch (e) { return null; } }
+  function pct(s) { return s ? Math.round((s.p1 + s.p2 + s.p3 + s.p4) / 4 * 100) : 0; }
+  /* Câu theo đúng chặng đường em đang đi */
+  function goalLine() {
+    var s = S();
+    if (!s) return pk(GOAL);
+    var left = s.nodes - s.cleared;
+    if (s.ex10) return '🏆 Em đạt <b>điểm 10</b> rồi!';
+    if (s.ex9) return '🏅 <b>9 điểm</b>! Còn 1 bước tới 10!';
+    if (s.ex) return '📝 Thi được <b>9 điểm</b> là thành <b>Học sinh giỏi</b>!';
+    if (left > 0) return pk(['Còn <b>' + left + ' chặng</b> là đủ sức đi thi!', 'Qua <b>' + s.cleared + '/' + s.nodes + '</b> chặng rồi! 🚩']);
+    if (s.mast < s.all) return 'Luyện đủ <b>⭐⭐⭐</b> rồi đi thi nhé!';
+    return '⚔️ Sẵn sàng đánh <b>Trùm cuối</b>!';
+  }
+  function goalHTML(big) {
+    var s = S(), p = pct(s);
+    return '<div class="ch-goal' + (big ? ' big' : '') + '"><div class="ch-gi">🏅</div><div class="ch-gt"><div class="ch-gl">' + goalLine() +
+      '</div><div class="ch-gq">' + pk(GOAL) + '</div>' +
+      (s ? '<div class="ch-gb"><span>Tới Học sinh giỏi</span><i><em style="width:' + p + '%"></em></i><b>' + p + '%</b></div>' : '') + '</div></div>';
+  }
+  var css2 = [
+    '.ch-goal{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;background:linear-gradient(135deg,#2f2a48,#4b2fb0);color:#fff;border:4px solid ' + K + ';border-radius:10px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 6px 0 ' + K + '}',
+    '.ch-gi{font-size:40px;line-height:1;animation:ch-pulse 2.4s ease-in-out infinite}',
+    '.ch-gt{flex:1;min-width:0}.ch-gl{font-size:19px;font-weight:800;line-height:1.35}.ch-gl b{color:#ffd54a}',
+    '.ch-gq{margin-top:6px;font-size:16px;opacity:.92}.ch-gq b{color:#9fe8ff}',
+    '.ch-gb{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:800}',
+    '.ch-gb i{flex:1;height:14px;background:#1b1830;border:2px solid ' + K + ';border-radius:4px;overflow:hidden}',
+    '.ch-gb em{display:block;height:100%;background:linear-gradient(90deg,#4fc94a,#ffd54a);transition:width .8s}',
+    '.ch-gb b{color:#ffd54a}',
+    '.ch-exam{margin:0 0 16px;padding:12px 14px;background:#fff8e8;border:4px solid ' + K + ';border-radius:10px;box-shadow:0 6px 0 ' + K + ';font-size:17px}',
+    '.ch-exam b{color:#b45309}',
+    '@media (max-width:520px){.ch-gb span{display:none}}'
+  ].join('\n');
+  (function () { var st = document.createElement('style'); st.textContent = css2; document.head.appendChild(st); })();
+  var EXAM = '<div class="ch-exam">🎯 <b>9 điểm</b> → 🏅 Học sinh giỏi · <b>10 điểm</b> → 🏆<br>🔍 Đọc kĩ đề, nhớ <b>thử lại</b>!</div>';
+  /* Gắn vào trang: Hôm nay (sau "Bước tiếp theo") và Thi thử (đầu trang) */
+  function place() {
+    try {
+      var app = document.getElementById('app'); if (!app || app.querySelector('.ch-goal,.ch-exam')) return;
+      if (cur === 'home') { var nx = app.querySelector('.rd-next'); if (nx) nx.insertAdjacentHTML('afterend', goalHTML()); }
+      else if (cur === 'exam') { var h = app.querySelector(':scope>h2'); if (h) h.insertAdjacentHTML('afterend', EXAM); else app.insertAdjacentHTML('afterbegin', EXAM); }
+    } catch (e) {}
+  }
+  if (typeof go === 'function' && !go.__ch) { var _g = go; window.go = go = function () { var r = _g.apply(this, arguments); place(); return r; }; go.__ch = 1; }
+  inject();
+  /* Thay kho câu cũ để mọi chỗ dùng PRAISE/CHEER (đố nhanh, game) cũng mới */
+  try { if (typeof PRAISE !== 'undefined') { PRAISE.length = 0; OK.forEach(function (s) { PRAISE.push(s.indexOf('{') < 0 ? s : 'Giỏi quá! 🌟'); }); } } catch (e) {}
+  try { if (typeof CHEER !== 'undefined') { CHEER.length = 0; NO.forEach(function (s) { CHEER.push(s.indexOf('{') < 0 ? s : 'Cố lên, em làm được! 💪'); }); } } catch (e) {}
+  window.CHEERS = { line: line, result: resultFull, goalLine: goalLine, goalHTML: goalHTML, fx: fx, burst: burst, float: float, banner: banner, sayHTML: sayHTML, petSay: petSay };
 })();
 
 </script>
