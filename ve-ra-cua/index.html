@@ -12,7 +12,7 @@ html,body{margin:0;background:var(--nen);color:var(--chu);font:18px/1.55 -apple-
 header{background:var(--do);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px}
 header .ten{font-size:18px;font-weight:600}header .phu{font-size:15px;opacity:.9}
 main{max-width:860px;margin:0 auto;padding:16px 16px 40px}
-.the{background:var(--the);border:1px solid var(--vien);border-radius:18px;padding:22px 24px;margin:14px 0}
+.the{min-width:0;overflow-wrap:anywhere;background:var(--the);border:1px solid var(--vien);border-radius:18px;padding:22px 24px;margin:14px 0}
 h1{font-size:26px;margin:4px 0 8px}h2{font-size:21px;margin:4px 0 12px}
 .nhan{display:inline-block;font-size:15px;padding:4px 12px;border-radius:99px;background:var(--lam2);color:var(--lam);font-weight:600}
 .cham{display:flex;gap:6px;margin:6px 0 2px}.cham i{flex:1;height:8px;border-radius:4px;background:#E2D9C8}.cham i.qua{background:var(--lam)}.cham i.dang{background:#9CC2E8}
@@ -75,7 +75,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
 
   function napBai(n, xong) {
     if (VRC.ds[n]) return xong();
-    const s = document.createElement('script'); s.src = 'data/bai' + n + '.js?v=1';
+    const s = document.createElement('script'); s.src = 'data/bai' + n + '.js?v=2';
     s.onload = xong; s.onerror = () => { M.innerHTML = '<div class="the">Chưa có dữ liệu Bài ' + esc(n) + '.</div>'; };
     document.head.appendChild(s);
   }
@@ -93,6 +93,19 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
     const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (giong) u.voice = giong; u.rate = cham ? 0.6 : 0.85;
     speechSynthesis.speak(u); return true;
   }
+  /* phát âm câu nghe: ưu tiên file giọng Gemini (q.am), lỗi mới dùng giọng máy */
+  const amCache = {};
+  function phat(q, cham, loi) {
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (q.am) {
+      Object.values(amCache).forEach(x => { x.pause(); });
+      const a = amCache[q.am] || (amCache[q.am] = new Audio('audio/' + q.am + '?v=2'));
+      a.currentTime = 0; a.playbackRate = cham ? 0.7 : 1; a.preservesPitch = true;
+      a.play().catch(() => { if (!doc(q.noi, cham)) loi(); });
+      return;
+    }
+    if (!doc(q.noi, cham)) loi();
+  }
 
   /* ---------------- mục lục ---------------- */
   function mucLuc() {
@@ -106,7 +119,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
         const d = VRC.ds[n]; if (!d) continue;
         const c = $('<div class="the"><h2>Bài ' + n + ' <span class="zh">' + esc(d.ten) + '</span></h2></div>');
         for (const b of Object.keys(d.buoi)) {
-          const url = location.origin + location.pathname + '?bai=' + n + '&buoi=' + b;
+          const url = location.origin + location.pathname.replace(/index\.html$/, '') + 'bai' + n + '-buoi' + b;
           const r = $('<div class="chan" style="margin-top:8px"><div><b>Buổi ' + b + '</b><div class="nho">' + d.buoi[b].muc.map(esc).join('<br>') + '</div></div><div style="display:flex;gap:8px"><a href="' + esc(url) + '"><button>Mở thử</button></a><button class="phu2">Chép link</button></div></div>');
           r.querySelector('.phu2').onclick = (e) => { navigator.clipboard && navigator.clipboard.writeText(url); e.target.textContent = 'Đã chép ✓'; };
           c.appendChild(r);
@@ -118,16 +131,28 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
   }
 
   /* ---------------- học viên làm vé ---------------- */
-  function lamVe(n, b) {
-    const d = VRC.ds[n], B = d && d.buoi[b];
+  function lamVe(n, b, on) {
+    const d = VRC.ds[n], goc = d && d.buoi[b];
+    // chế độ LUYỆN THÊM (?on=k): bộ câu riêng của mục tiêu k, không gửi cô, làm lại được
+    // ?on=0,2 = bài luyện riêng gồm các mục tiêu 1 và 3 (câu trộn lẫn các mục tiêu)
+    const dsOn = (on === null || on === undefined || !goc || !goc.on_luyen) ? [] : String(on).split(',').map(Number).filter((k, j, a) => goc.on_luyen[k] && a.indexOf(k) === j);
+    const luyen = dsOn.length > 0;
+    const B = luyen ? { muc: dsOn.map(k => goc.muc[k]), cau: tron([].concat(...dsOn.map((k, j) => goc.on_luyen[k].map(q => Object.assign({}, q, { g: j }))))) } : goc;
+    const linkLuyen = (ks) => location.origin + location.pathname.replace(/index\.html$/, '') + '?bai=' + n + '&buoi=' + b + '&on=' + ks.join(',');
     if (!B) { M.innerHTML = '<div class="the">Không tìm thấy vé Bài ' + esc(n) + ' buổi ' + esc(b) + '.</div>'; return; }
     const VE = n + '-' + b;
-    document.getElementById('hTen').textContent = 'Vé ra cửa: Bài ' + n + ', buổi ' + b;
+    document.getElementById('hTen').textContent = (luyen ? 'Luyện thêm: Bài ' : 'Vé ra cửa: Bài ') + n + ', buổi ' + b;
     document.getElementById('hPhu').innerHTML = '<span class="zh">' + esc(d.ten) + '</span>';
-    const S = { ten: localStorage.getItem('vrc_ten') || '', i: 0, dung: [], bd: 0 };
+    const S = { ten: localStorage.getItem('vrc_ten') || '', i: 0, dung: [], chon: [], bd: 0 };
 
     function moDau() {
       M.innerHTML = '';
+      if (luyen) {
+        const c = $('<div class="the"><h1>Bài luyện của em 💪</h1><p>Phần em cần luyện:</p>' + B.muc.map(m => '<div style="margin:6px 0">🎯 ' + esc(m) + '</div>').join('') + '<p class="nho">' + B.cau.length + ' câu, nhiều dạng khác nhau. Bài này chỉ để em tự luyện, không gửi cho cô; làm lại bao nhiêu lần cũng được.</p><div class="chan"><span></span><button class="chinh" id="bat">Bắt đầu</button></div></div>');
+        M.appendChild(c);
+        c.querySelector('#bat').onclick = () => { S.bd = Date.now(); S.i = 0; S.dung = []; S.chon = []; cau(); };
+        return;
+      }
       const c = $('<div class="the"><h1>Trước khi rời lớp 👋</h1><p>Làm ' + B.cau.length + ' câu nhỏ (khoảng 3 phút) để xem hôm nay em đạt mục tiêu nào.</p>' +
         '<div class="nho" style="margin:10px 0 6px">Mục tiêu buổi học</div>' + B.muc.map((x, k) => '<div style="margin:6px 0">🎯 ' + (k + 1) + '. ' + esc(x) + '</div>').join('') +
         '<div style="margin:18px 0 6px">Tên em</div><input id="ten" autocomplete="name" placeholder="Gõ tên của em" value="' + esc(S.ten) + '"><div class="loi" id="loi"></div>' +
@@ -138,7 +163,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
       c.querySelector('#bat').onclick = () => {
         const t = o.value.trim();
         if (!t) { c.querySelector('#loi').textContent = 'Em gõ tên trước đã nhé.'; o.focus(); return; }
-        S.ten = t; localStorage.setItem('vrc_ten', t); S.bd = Date.now(); S.i = 0; S.dung = []; cau();
+        S.ten = t; localStorage.setItem('vrc_ten', t); S.bd = Date.now(); S.i = 0; S.dung = []; S.chon = []; cau();
       };
     }
 
@@ -167,6 +192,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
       nuts.forEach(bt => bt.onclick = () => {
         nuts.forEach(x => x.disabled = true);
         const ok = +bt.dataset.k === 0;
+        S.chon[S.i] = +bt.dataset.k;          // đáp án HS chọn (0 = đúng) để cô xem hiểu lầm
         bt.classList.add(ok ? 'dung' : 'sai');
         if (!ok) nuts.find(x => +x.dataset.k === 0).classList.add('dung');
         ketCau(c, ok);
@@ -177,14 +203,13 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
       const q = B.cau[S.i], c = khung(q), nd = c.querySelector('#nd');
       if (q.t === 'nghe_tranh') {
         const ng = $('<div class="nghe"><button class="phu2">🔊 Nghe</button><button>🐢 Nghe chậm</button></div>');
-        const coTieng = !!window.speechSynthesis;
-        ng.children[0].onclick = () => { if (!doc(q.noi)) khongTieng(); };
-        ng.children[1].onclick = () => { if (!doc(q.noi, true)) khongTieng(); };
+        ng.children[0].onclick = () => phat(q, false, khongTieng);
+        ng.children[1].onclick = () => phat(q, true, khongTieng);
         function khongTieng() { c.querySelector('#loi').innerHTML = 'Máy chưa đọc được tiếng Trung. Đọc câu: <span class="zh" style="font-size:22px">' + esc(q.noi) + '</span>'; }
         nd.appendChild(ng);
         const l = $('<div class="luoi"></div>'); nd.appendChild(l);
         chonMot(c, q, q.anh, (a, vi) => { const bt = $('<button class="anh"><b>' + 'ABC'[vi] + '</b><img alt="" src="img/' + esc(a) + '"></button>'); l.appendChild(bt); return bt; });
-        if (coTieng) setTimeout(() => doc(q.noi), 400);
+        setTimeout(() => phat(q, false, () => {}), 400);
       } else if (q.t === 'chon' || q.t === 'tranh_cau') {
         if (q.anh) nd.appendChild($('<img class="tranh" alt="" src="img/' + esc(q.anh) + '">'));
         if (q.zh) nd.appendChild($('<div class="cau zh">' + esc(q.zh) + '</div>'));
@@ -196,6 +221,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
         nuts.forEach(bt => bt.onclick = () => {
           nuts.forEach(x => x.disabled = true);
           const ok = (bt.dataset.v === 'true') === q.dung;
+          S.chon[S.i] = bt.dataset.v === 'true' ? 'Đ' : 'S';
           bt.classList.add(ok ? 'dung' : 'sai'); if (!ok) nuts.find(x => (x.dataset.v === 'true') === q.dung).classList.add('dung');
           ketCau(c, ok);
         });
@@ -232,6 +258,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
           const ghep = da.map(k => q.the[k]).join('');
           const dungCau = [q.the.join('')].concat(q.cung_dung || []).map(boCham);
           const ok = xep ? dungCau.includes(boCham(ghep)) : da.every((k, i) => k === i);
+          S.chon[S.i] = da.join(',');
           kho.querySelectorAll('button').forEach(x => x.disabled = true); o.querySelectorAll('button').forEach(x => x.disabled = true);
           if (xep) o.classList.add(ok ? 'dung' : 'sai');
           else kho.querySelectorAll('.tt').forEach((x, j) => x.classList.add(ds[j] === da[da.indexOf(ds[j])] && da.indexOf(ds[j]) === ds[j] ? 'dung' : 'sai'));
@@ -244,12 +271,38 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
 
     function ketQua() {
       const tong = S.dung.reduce((a, x) => a + x, 0);
+      if (luyen) {
+        M.innerHTML = '';
+        const hetDung = tong === B.cau.length;
+        const c = $('<div class="the"><div class="chan" style="margin:0"><h1 style="margin:0">' + (hetDung ? 'Giỏi lắm! 🎉' : 'Cố thêm chút nữa nhé!') + '</h1><div style="text-align:right"><div class="so-lon">' + tong + '/' + B.cau.length + '</div><div class="nho">câu đúng</div></div></div>' +
+          B.muc.map((m, k) => { const r = B.cau.map((q, i) => q.g === k ? S.dung[i] : null).filter(x => x !== null), d = r.reduce((a, x) => a + x, 0); return '<div class="kq ' + (d === r.length ? 'dat' : 'on') + '"><span>' + esc(m) + '</span><b style="white-space:nowrap">' + (d === r.length ? '✓ ' : '↻ ') + d + '/' + r.length + '</b></div>'; }).join('') +
+          '<p>' + (hetDung ? 'Em đã nắm được phần này rồi.' : 'Em làm lại một lượt nữa, các câu sẽ đổi thứ tự. Làm đúng hết là em đã nắm chắc phần này.') + '</p>' +
+          '<div class="chan"><span></span><button class="chinh" id="lai">↺ Làm lại</button></div></div>');
+        M.appendChild(c);
+        c.querySelector('#lai').onclick = () => { B.cau = tron(B.cau); S.bd = Date.now(); S.i = 0; S.dung = []; S.chon = []; cau(); };
+        return;
+      }
       const g = B.muc.map((_, k) => { const r = B.cau.map((q, i) => q.g === k ? S.dung[i] : null).filter(x => x !== null); return [r.reduce((a, x) => a + x, 0), r.length]; });
       const giay = Math.round((Date.now() - S.bd) / 1000);
       let tdg = 0;
+      // ---- TỰ PHÂN TÍCH cho riêng HS này + link bài luyện cá nhân
+      function rieng() {
+        const yeu = B.muc.map((_, k) => k).filter(k => g[k][0] < g[k][1]);
+        const coLuyen = (B.on_luyen || []).map((x, k) => x ? k : -1).filter(k => k >= 0);
+        const loi = B.cau.map((q, i) => ({ q, i })).filter(x => !S.dung[x.i]).map(x => { const nh = x.q.nham || {}; return { i: x.i, note: nh[S.chon[x.i]] || nh.x || '' }; });
+        if (!yeu.length) return coLuyen.length ? '<div class="kq dat" style="display:block;margin-top:14px"><b>🌟 Em đạt hết mục tiêu hôm nay!</b><div style="margin-top:6px">Muốn chắc hơn nữa thì làm bài luyện cả buổi (không bắt buộc).</div><div style="margin-top:10px"><a href="' + esc(linkLuyen(coLuyen)) + '" target="_blank" rel="noopener"><button class="phu2">Luyện cả buổi (' + coLuyen.reduce((a, k) => a + B.on_luyen[k].length, 0) + ' câu)</button></a></div></div>' : '';
+        const ks = yeu.filter(k => coLuyen.includes(k)), soCau = ks.reduce((a, k) => a + B.on_luyen[k].length, 0);
+        const dat = B.muc.map((_, k) => k).filter(k => !yeu.includes(k));
+        return '<div class="the" style="margin:16px 0 0;border:2px solid var(--lam);background:var(--lam2)"><h2 style="margin:0 0 8px">🎯 Bài luyện dành riêng cho em</h2>' +
+          (dat.length ? '<div>✓ Em đã nắm: ' + dat.map(k => 'mục tiêu ' + (k + 1)).join(', ') + '</div>' : '') +
+          '<div>↻ Em cần luyện thêm: <b>' + yeu.map(k => 'mục tiêu ' + (k + 1)).join(', ') + '</b></div>' +
+          (loi.some(x => x.note) ? '<div style="margin-top:8px"><b>Chỗ em hay nhầm:</b>' + loi.filter(x => x.note).map(x => '<div style="margin:4px 0">💡 Câu ' + (x.i + 1) + ': ' + esc(x.note) + '</div>').join('') + '</div>' : '') +
+          (ks.length ? '<div class="chan" style="margin-top:12px"><span class="nho">' + soCau + ' câu mới, nhiều dạng, chỉ về phần em cần luyện</span><a href="' + esc(linkLuyen(ks)) + '" target="_blank" rel="noopener"><button class="chinh">💪 Làm bài luyện của em</button></a></div>' : '') + '</div>';
+      }
       M.innerHTML = '';
       const c = $('<div class="the"><div class="chan" style="margin:0"><div><h1 style="margin:0">' + (tong === B.cau.length ? 'Tuyệt vời, ' : 'Xong rồi, ') + esc(S.ten) + '!</h1><div class="nho">Kết quả theo mục tiêu buổi học</div></div><div style="text-align:right"><div class="so-lon">' + tong + '/' + B.cau.length + '</div><div class="nho">câu đúng</div></div></div>' +
-        B.muc.map((m, k) => { const dat = g[k][0] === g[k][1]; return '<div class="kq ' + (dat ? 'dat' : 'on') + '"><span>' + (k + 1) + '. ' + esc(m) + '</span><b style="white-space:nowrap">' + (dat ? '✓ Đạt' : '↻ Ôn lại') + ' ' + g[k][0] + '/' + g[k][1] + '</b></div>'; }).join('') +
+        B.muc.map((m, k) => { const dat = g[k][0] === g[k][1]; return '<div class="kq ' + (dat ? 'dat' : 'on') + '" style="display:block"><div class="chan" style="margin:0"><span>' + (k + 1) + '. ' + esc(m) + '</span><b style="white-space:nowrap">' + (dat ? '✓ Đạt' : '↻ Ôn lại') + ' ' + g[k][0] + '/' + g[k][1] + '</b></div>' +
+          '</div>'; }).join('') + rieng() +
         '<h2 style="margin-top:22px">Em thấy hôm nay thế nào?</h2><div class="tdg"><button data-v="1">😟 Còn khó</button><button data-v="2">🙂 Tạm ổn</button><button data-v="3">😎 Chắc rồi</button></div>' +
         '<div style="margin:16px 0 6px">Điều em còn thắc mắc (không bắt buộc)</div><textarea id="tm" placeholder="Ví dụ: em chưa phân biệt 看上去 và 看起来"></textarea>' +
         '<div class="loi" id="loi"></div><div class="chan"><span class="nho" id="tt"></span><button class="chinh" id="gui">Gửi cho cô</button></div><div id="ma"></div></div>');
@@ -258,7 +311,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
       c.querySelector('#gui').onclick = () => {
         if (!tdg) { c.querySelector('#loi').textContent = 'Em chọn một ô "hôm nay thế nào" trước đã nhé.'; return; }
         const tm = c.querySelector('#tm').value.trim();
-        const kq = { v: VE, d: S.dung, g, s: giay, ngay: homNay() };
+        const kq = { v: VE, d: S.dung, c: S.chon, g, s: giay, ngay: homNay() };
         const ma = 'VE ' + VE + ' | ' + S.ten + ' | ' + tong + '/' + B.cau.length + ' | ' + S.dung.map(x => x ? '✓' : '✗').join('') + ' | ' + ['', 'khó', 'tạm', 'chắc'][tdg];
         const bt = c.querySelector('#gui'); bt.disabled = true; bt.textContent = 'Đang gửi…';
         const hienMa = (tb) => {
@@ -324,7 +377,87 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
       function mau(ve) {
         const [n, b] = ve.split('-'), B = VRC.ds[n].buoi[b], ten = ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Khánh', 'Linh', 'Minh', 'Ngọc', 'Phúc'];
         return ten.map(t => { const d = B.cau.map((_, k) => Math.random() < (k === 3 ? 0.45 : 0.85) ? 1 : 0); const g = B.muc.map((_, k) => { const r = B.cau.map((q, i) => q.g === k ? d[i] : null).filter(x => x !== null); return [r.reduce((a, x) => a + x, 0), r.length]; });
-          return { ten: t, ve, kq: { v: ve, d, g, s: 150 + Math.round(Math.random() * 90), ngay: homNay() }, tdg: 1 + Math.floor(Math.random() * 3), tm: Math.random() < 0.25 ? 'Em chưa rõ khi nào dùng 看上去' : '' }; });
+          const c = B.cau.map((q, i) => d[i] ? (q.t === 'dung_sai' ? (q.dung ? 'Đ' : 'S') : (q.t === 'xep' || q.t === 'thu_tu') ? q.the.map((_, j) => j).join(',') : 0)
+            : (q.t === 'dung_sai' ? (q.dung ? 'S' : 'Đ') : (q.t === 'xep' || q.t === 'thu_tu') ? q.the.map((_, j) => j).reverse().join(',') : 1 + (Math.random() < 0.7 ? 0 : 1)));
+          return { ten: t, ve, kq: { v: ve, d, c, g, s: (Math.random() < 0.1 ? 30 : 150) + Math.round(Math.random() * 90), ngay: homNay() }, tdg: 1 + Math.floor(Math.random() * 3), tm: Math.random() < 0.25 ? 'Em chưa rõ khi nào dùng 看上去' : '' }; });
+      }
+      const TEN_DANG = { chon: 'chọn đáp án', tranh_cau: 'nhìn tranh', xep: 'xếp câu', dung_sai: 'đúng sai', thu_tu: 'xếp thứ tự', nghe_tranh: 'nghe' };
+      /* ===== PHÂN TÍCH & VIỆC NÊN LÀM (ngưỡng: ≥80% lớp đạt = đi tiếp; 50–79% = ôn nhanh; <50% = dạy lại) ===== */
+      function phanTich(B, r, ten, n, b) {
+        const N = r.length, pct = (a, x) => x ? Math.round(a * 100 / x) : 0;
+        const dat = (x, k) => x.kq.g[k] && x.kq.g[k][0] === x.kq.g[k][1];
+        const muc = B.muc.map((m, k) => { const p = pct(r.filter(x => dat(x, k)).length, N); return { m, k, p, muc: p >= 80 ? 'di' : p >= 50 ? 'on' : 'lai' }; });
+        const NHAN = { di: ['dat', '✓ Đi tiếp'], on: ['on', '↻ Ôn nhanh 5 phút'], lai: ['sai', '⟲ Dạy lại cách khác'] };
+        const tenHs = (ds) => ten ? ds.map(x => esc(x.ten)).join(', ') : '';
+        // nhóm học viên theo số mục tiêu chưa đạt
+        const thieu = (x) => B.muc.map((_, k) => k).filter(k => !dat(x, k));
+        const vung = r.filter(x => !thieu(x).length), hoTro = r.filter(x => thieu(x).length === 1), kem = r.filter(x => thieu(x).length >= 2);
+        // tự đánh giá so với kết quả
+        const tuTinSai = r.filter(x => x.tdg === 3 && thieu(x).length), loDat = r.filter(x => x.tdg === 1 && !thieu(x).length);
+        const voi = r.filter(x => x.kq.s && x.kq.s > 5 && x.kq.s < 45);
+        // hiểu lầm: gom đáp án sai giống nhau
+        const hl = [];
+        B.cau.forEach((q, i) => {
+          const sai = r.filter(x => !x.kq.d[i]); if (!sai.length) return;
+          const dem = {};
+          sai.forEach(x => { const c = x.kq.c ? x.kq.c[i] : undefined; const key = c === undefined ? '?' : String(c); dem[key] = (dem[key] || []).concat(x); });
+          Object.entries(dem).sort((p1, p2) => p2[1].length - p1[1].length).forEach(([key, ds]) => {
+            let chon = '', note = '';
+            if (key === '?') { chon = ''; note = q.nham ? 'Có thể do: ' + Object.values(q.nham).filter((v, j, a) => a.indexOf(v) === j).join('; ') : ''; }
+            else if (q.t === 'xep' || q.t === 'thu_tu') { chon = key.split(',').map(k => q.the[+k]).join(q.t === 'xep' ? ' ' : ' → '); note = q.nham && q.nham.x; }
+            else if (q.t === 'dung_sai') { chon = key === 'Đ' ? 'chọn Đúng' : 'chọn Sai'; note = q.nham && q.nham.x; }
+            else { const lc = q.anh && q.t === 'nghe_tranh' ? 'tranh ' + q.anh[+key].replace(/^bai\d+_|\.jpg$/g, '') : (q.chon || [])[+key]; chon = lc || key; note = q.nham && q.nham[key]; }
+            hl.push({ i, q, chon, note, ds });
+          });
+        });
+        hl.sort((p1, p2) => p2.ds.length - p1.ds.length);
+        const muc_yeu = muc.filter(x => x.muc !== 'di').sort((p1, p2) => p1.p - p2.p);
+        const gy = (k) => (B.goi_y || [])[k] || {};
+        // ---- kế hoạch buổi sau (chép được)
+        const kh = [];
+        kh.push('Mở đầu (1 phút): báo lại cho lớp: ' + muc.map(x => 'mục tiêu ' + (x.k + 1) + ' ' + x.p + '%').join(', ') + (muc_yeu.length ? '. Hôm nay mình làm chắc mục tiêu ' + muc_yeu.map(x => x.k + 1).join(', ') + '.' : '. Cả lớp đã đạt, đi tiếp bài mới.'));
+        muc_yeu.forEach(x => kh.push((x.muc === 'lai' ? 'Dạy lại' : 'Ôn nhanh') + ' mục tiêu ' + (x.k + 1) + ' (' + x.p + '% đạt): ' + (x.muc === 'lai' ? (gy(x.k).lai || gy(x.k).on || '') : (gy(x.k).on || ''))));
+        hl.filter(h => h.note && h.chon && h.ds.length >= Math.max(1, Math.ceil(N * 0.2))).slice(0, 3).forEach(h => kh.push('Chữa hiểu lầm câu ' + (h.i + 1) + ' (' + h.ds.length + ' bạn): ' + h.note + '.'));
+        if (r.some(x => x.tm)) kh.push('Trả lời ' + r.filter(x => x.tm).length + ' thắc mắc của lớp (xem mục Thắc mắc).');
+        if (vung.length && (hoTro.length || kem.length)) kh.push('Ghép cặp: ' + Math.min(vung.length, hoTro.length + kem.length) + ' bạn vững kèm các bạn chưa đạt khi luyện mục tiêu yếu.');
+        if (tuTinSai.length) kh.push('Gặp riêng ' + tuTinSai.length + ' bạn tự thấy "chắc rồi" nhưng chưa đạt: chỉ rõ chỗ sai, tránh học thuộc sai.');
+        if (kem.length) kh.push('Giao bài tự học có hướng dẫn cho ' + kem.length + ' bạn chưa đạt từ 2 mục tiêu (web bài học Bài ' + n + ', phần tương ứng).');
+        kh.push('Kiểm tra lại: đưa 1 câu cùng dạng mục tiêu yếu nhất vào vé ra cửa buổi sau.');
+        const khTxt = 'KẾ HOẠCH SAU VÉ RA CỬA BÀI ' + n + ' BUỔI ' + b + '\n' + kh.map((x, j) => (j + 1) + '. ' + x).join('\n');
+        const the = (cls, tieu, so, ds, gc) => '<div class="kq ' + cls + '" style="display:block"><b>' + tieu + ': ' + so + '</b>' + (gc ? '<div class="nho" style="color:inherit">' + gc + '</div>' : '') + (ds ? '<div style="margin-top:4px">' + ds + '</div>' : '') + '</div>';
+        // ---- TÓM TẮT NGẮN + bài ôn riêng
+        const KY = { di: '✓', on: '↻', lai: '⟲' }, MAU = { di: 'var(--xanh)', on: 'var(--vang)', lai: 'var(--do)' };
+        const linkOn = (k) => location.origin + location.pathname.replace(/index\.html$/, '') + '?bai=' + n + '&buoi=' + b + '&on=' + k;
+        const loiChinh = hl.filter(h => h.chon).slice(0, 2);
+        const chuY = [];
+        if (kem.length) chuY.push(kem.length + ' bạn cần kèm' + (ten ? ' (' + tenHs(kem) + ')' : ''));
+        if (tuTinSai.length) chuY.push(tuTinSai.length + ' bạn tự tin nhưng chưa đạt' + (ten ? ' (' + tenHs(tuTinSai) + ')' : ''));
+        if (voi.length) chuY.push(voi.length + ' bạn làm quá nhanh' + (ten ? ' (' + tenHs(voi) + ')' : ''));
+        const dong = (nhan, nd) => '<div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--vien)"><b>' + nhan + '</b><div>' + nd + '</div></div>';
+        const tomTat = '<div class="the"><div class="chan" style="margin:0 0 6px"><h2 style="margin:0">📊 Tóm tắt</h2><span class="nho">' + N + ' bài nộp' + (N < 5 ? ', còn ít nên chỉ để tham khảo' : '') + '</span></div>' +
+          dong('Mục tiêu', muc.map(x => '<span style="display:inline-block;margin:2px 10px 2px 0;color:' + MAU[x.muc] + ';font-weight:600">' + KY[x.muc] + ' MT' + (x.k + 1) + ' ' + x.p + '%</span>').join('')) +
+          dong('Lỗi chính', loiChinh.length ? loiChinh.map(h => 'Câu ' + (h.i + 1) + ' (' + h.ds.length + ' bạn): ' + esc(h.note || h.chon)).join('<br>') : (hl.length ? 'Chưa rõ (bài nộp cũ chưa ghi đáp án)' : 'Không có')) +
+          dong('Cần chú ý', chuY.length ? chuY.join('<br>') : 'Không có') +
+          dong('Buổi sau', muc_yeu.length ? muc_yeu.map(x => (x.muc === 'lai' ? 'Dạy lại' : 'Ôn nhanh') + ' MT' + (x.k + 1)).join(', ') : 'Đi tiếp bài mới') +
+          (muc_yeu.length && B.on_luyen ? '<h2 style="margin-top:16px">💪 Bài ôn riêng</h2><div class="nho">Gửi link cho đúng bạn chưa đạt; học viên cũng tự thấy nút "Luyện thêm" ở màn kết quả.</div>' +
+            muc_yeu.filter(x => B.on_luyen[x.k]).map(x => { const ds = r.filter(h => !dat(h, x.k)); return '<div class="kq on" style="display:block"><div class="chan" style="margin:0"><span><b>MT' + (x.k + 1) + '</b> ' + esc(x.m) + '<br><span class="nho" style="color:inherit">' + B.on_luyen[x.k].length + ' câu (' + [...new Set(B.on_luyen[x.k].map(q => TEN_DANG[q.t] || q.t))].join(', ') + ') cho ' + ds.length + ' bạn' + (ten ? ': ' + tenHs(ds) : '') + '</span></span><button class="phu2 chepL" data-t="' + esc(linkOn(x.k)) + '">Chép link</button></div></div>'; }).join('') : '') +
+          '<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;color:var(--lam);padding:8px 0">Xem phân tích chi tiết và kế hoạch buổi sau</summary>';
+        if (muc_yeu.length && B.on_luyen) kh.splice(kh.length - 1, 0, 'Gửi bài luyện thêm cho bạn chưa đạt: ' + muc_yeu.filter(x => B.on_luyen[x.k]).map(x => 'MT' + (x.k + 1) + ' ' + linkOn(x.k)).join('; '));
+        const khTxt2 = 'KẾ HOẠCH SAU VÉ RA CỬA BÀI ' + n + ' BUỔI ' + b + '\n' + kh.map((x, j) => (j + 1) + '. ' + x).join('\n');
+        return tomTat + '<div><div class="nho">Ngưỡng: từ 80% lớp đạt thì đi tiếp, 50–79% ôn nhanh, dưới 50% dạy lại bằng cách khác.' + (N < 5 ? ' Mới có ' + N + ' bài nộp, phần trăm chưa đủ tin cậy.' : '') + '</div>' +
+          '<h2 style="margin-top:18px">1. Từng mục tiêu</h2>' + muc.map(x => '<div class="kq ' + NHAN[x.muc][0] + '" style="display:block"><div class="chan" style="margin:0"><span>' + (x.k + 1) + '. ' + esc(x.m) + '</span><b style="white-space:nowrap">' + x.p + '% đạt  ' + NHAN[x.muc][1] + '</b></div>' +
+            (x.muc !== 'di' ? '<div style="margin-top:6px;color:var(--chu)">👉 ' + esc(x.muc === 'lai' ? (gy(x.k).lai || gy(x.k).on || '') : (gy(x.k).on || '')) + '</div>' : '') + '</div>').join('') +
+          '<h2 style="margin-top:18px">2. Hiểu lầm thường gặp</h2>' + (hl.length ? hl.slice(0, 6).map(h => '<div class="kq" style="display:block;background:#F1ECE2"><b>Câu ' + (h.i + 1) + '</b> <span class="nho">(' + h.ds.length + ' bạn sai) ' + esc(h.q.hoi) + (h.q.zh ? ' ' + esc(h.q.zh) : '') + '</span>' + (h.chon ? '<div>Đã chọn: <span class="zh">' + esc(h.chon) + '</span></div>' : '') + (h.note ? '<div style="margin-top:4px">💡 ' + esc(h.note) + '</div>' : '') + (ten ? '<div class="nho">' + tenHs(h.ds) + '</div>' : '') + '</div>').join('') : '<div class="kq dat">Không có câu sai.</div>') +
+          '<h2 style="margin-top:18px">3. Chia nhóm cho buổi sau</h2>' +
+            the('dat', '🟢 Vững', vung.length + ' bạn', tenHs(vung), 'Đạt cả ' + B.muc.length + ' mục tiêu: giao việc nâng cao, làm "trợ giảng" khi luyện cặp') +
+            the('on', '🟡 Cần hỗ trợ', hoTro.length + ' bạn', ten ? hoTro.map(x => esc(x.ten) + ' (mục tiêu ' + thieu(x).map(k => k + 1).join(', ') + ')').join(', ') : '', 'Chưa đạt 1 mục tiêu: ôn đúng phần đó, ghép với bạn vững') +
+            the('sai', '🔴 Cần kèm', kem.length + ' bạn', ten ? kem.map(x => esc(x.ten) + ' (mục tiêu ' + thieu(x).map(k => k + 1).join(', ') + ')').join(', ') : '', 'Chưa đạt từ 2 mục tiêu: cô hỏi thăm riêng, giao bài tự học có hướng dẫn') +
+          '<h2 style="margin-top:18px">4. Học viên tự đánh giá so với kết quả</h2>' +
+            the('sai', '⚠ Tự tin nhưng chưa đạt', tuTinSai.length + ' bạn', tenHs(tuTinSai), 'Chọn "Chắc rồi" mà còn mục tiêu ôn lại: dễ học thuộc cái sai, cần chỉ rõ chỗ sai') +
+            the('dat', '💛 Lo nhưng đã làm tốt', loDat.length + ' bạn', tenHs(loDat), 'Chọn "Còn khó" mà đạt hết: khen cụ thể để tăng tự tin') +
+            (voi.length ? the('on', '⏱ Làm rất nhanh (dưới 45 giây)', voi.length + ' bạn', tenHs(voi), 'Có thể làm vội, đoán bừa: xem lại kết quả của các bạn này cẩn thận hơn') : '') +
+          '<h2 style="margin-top:18px">5. Kế hoạch buổi sau</h2><ol style="margin:0;padding-left:24px">' + kh.map(x => '<li style="margin:6px 0">' + esc(x) + '</li>').join('') + '</ol>' +
+          '<div class="chan"><span class="nho">Chép rồi dán vào giáo án / sổ ghi chép</span><button class="phu2" id="chepKh" data-t="' + esc(khTxt2) + '">Chép kế hoạch</button></div></div></details></div>';
       }
       function ve() {
         const v = c.querySelector('#ve').value, [n, b] = v.split('-'), B = VRC.ds[n].buoi[b];
@@ -339,19 +472,21 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
         const yeu = cDung.map((x, k) => [x, k]).sort((a, b2) => a[0] - b2[0])[0];
         const qy = B.cau[yeu[1]];
         const moTa = (q) => esc(q.hoi) + (q.zh ? ' <span class="zh">' + esc(q.zh) + '</span>' : q.noi ? ' <span class="zh">🔊 ' + esc(q.noi) + '</span>' : q.the ? ' <span class="zh">' + esc(q.the.join(' / ')) + '</span>' : '');
-        out.innerHTML = '<div class="the"><div class="chan" style="margin:0"><h2 style="margin:0">Bài ' + n + ' buổi ' + b + '</h2><div><span class="so-lon">' + r.length + '</span> <span class="nho">học viên đã nộp</span></div></div>' +
+        out.innerHTML = phanTich(B, r, ten, n, b) + '<div class="the"><div class="chan" style="margin:0"><h2 style="margin:0">Số liệu chi tiết Bài ' + n + ' buổi ' + b + '</h2><div><span class="so-lon">' + r.length + '</span> <span class="nho">học viên đã nộp</span></div></div>' +
           '<h2 style="margin-top:20px">Mục tiêu đạt</h2>' + B.muc.map((m, k) => '<div class="hang"><div>' + (k + 1) + '. ' + esc(m) + '<div class="thanh"><i style="width:' + pct(gDat[k], r.length) + '%"></i></div></div><b>' + pct(gDat[k], r.length) + '%</b></div>').join('') +
           (yeu[0] < r.length ? '<div class="kq on" style="margin-top:18px"><span>Chữa nhanh câu sai nhiều nhất: <b>câu ' + (yeu[1] + 1) + '</b> (' + pct(r.length - yeu[0], r.length) + '% sai)<br><span style="color:var(--chu)">' + moTa(qy) + '</span></span></div>' : '<div class="kq dat" style="margin-top:18px">Cả lớp làm đúng hết các câu 🎉</div>') +
           '<h2 style="margin-top:20px">Từng câu</h2><table class="bang">' + B.cau.map((q, k) => '<tr><td style="width:40px">' + (k + 1) + '</td><td>' + moTa(q) + '</td><td style="width:70px;text-align:right"><b>' + pct(cDung[k], r.length) + '%</b></td></tr>').join('') + '</table>' +
           '<h2 style="margin-top:20px">Học viên tự đánh giá</h2><div class="tdg"><div class="kq on" style="justify-content:center">😟 ' + td[0] + '</div><div class="kq on" style="justify-content:center;background:var(--lam2);color:var(--lam)">🙂 ' + td[1] + '</div><div class="kq dat" style="justify-content:center">😎 ' + td[2] + '</div></div>' +
           (r.some(x => x.tm) ? '<h2 style="margin-top:20px">Thắc mắc</h2>' + r.filter(x => x.tm).map(x => '<div class="kq" style="background:#F1ECE2">💬 ' + esc(x.tm) + (ten ? ' <span class="nho">(' + esc(x.ten) + ')</span>' : '') + '</div>').join('') : '') +
           (ten ? '<h2 style="margin-top:20px">Từng học viên</h2><table class="bang">' + r.map(x => '<tr><td>' + esc(x.ten) + '</td><td>' + x.kq.d.map(y => y ? '✓' : '✗').join(' ') + '</td><td>' + x.kq.g.map((y, k) => (y[0] === y[1] ? '✓' : '↻') + (k + 1)).join(' ') + '</td><td>' + ['', '😟', '🙂', '😎'][x.tdg] + '</td></tr>').join('') + '</table>' : '') + '</div>';
+        const ck = out.querySelector('#chepKh'); if (ck) ck.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(ck.dataset.t); ck.textContent = 'Đã chép ✓'; };
+        out.querySelectorAll('.chepL').forEach(x => x.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(x.dataset.t); x.textContent = 'Đã chép ✓'; });
       }
     }
   }
 
   if (Q.get('gv')) giaoVien();
-  else if (Q.get('bai') && Q.get('buoi')) napBai(Q.get('bai'), () => lamVe(Q.get('bai'), Q.get('buoi')));
+  else if (Q.get('bai') && Q.get('buoi')) napBai(Q.get('bai'), () => lamVe(Q.get('bai'), Q.get('buoi'), Q.get('on')));
   else mucLuc();
 })();
 </script>
