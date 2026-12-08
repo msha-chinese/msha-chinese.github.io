@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vé ra cửa HSK 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaigbscreen.css">
 <style>
 :root{--do:#C00000;--do2:#FDECEC;--xanh:#1E7B45;--xanh2:#E6F4EA;--vang:#9A6700;--vang2:#FFF4D6;--lam:#1F6FB2;--lam2:#E8F1FA;--chu:#2B2B2B;--mo:#6B6B6B;--nen:#F7F3EC;--the:#FFFFFF;--vien:#E4DCCB}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--nen);color:var(--chu);font:18px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.zh{font-family:"KaiTi","STKaiti","Kaiti SC","BiauKai",serif;letter-spacing:.5px}
+html,body{margin:0;background:var(--nen);color:var(--chu);font:18px/1.6 "Be Vietnam Pro","LXGW WenKai Screen","Segoe UI",Roboto,Arial,sans-serif}
+.zh{font-family:"LXGW WenKai Screen","KaiTi","STKaiti","Kaiti SC","Be Vietnam Pro",serif;letter-spacing:.5px}
+button,input,textarea{font-family:inherit}
 header{background:var(--do);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px}
 header .ten{font-size:18px;font-weight:600}header .phu{font-size:15px;opacity:.9}
 main{max-width:860px;margin:0 auto;padding:16px 16px 40px}
@@ -51,7 +55,7 @@ textarea{min-height:80px}
 .thanh{height:14px;background:#EEE6D6;border-radius:7px;overflow:hidden}.thanh i{display:block;height:100%;background:var(--xanh)}
 .hang{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center;margin:10px 0}
 a{color:var(--lam)}
-.vn{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
+.vn{font-family:"Be Vietnam Pro","LXGW WenKai Screen","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
 @media (max-width:560px){.cau{font-size:25px}.lc{font-size:20px}h1{font-size:22px}.the{padding:18px 16px}}
 </style>
 </head>
@@ -75,7 +79,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
 
   function napBai(n, xong) {
     if (VRC.ds[n]) return xong();
-    const s = document.createElement('script'); s.src = 'data/bai' + n + '.js?v=2';
+    const s = document.createElement('script'); s.src = 'data/bai' + n + '.js?v=3';
     s.onload = xong; s.onerror = () => { M.innerHTML = '<div class="the">Chưa có dữ liệu Bài ' + esc(n) + '.</div>'; };
     document.head.appendChild(s);
   }
@@ -131,6 +135,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
   }
 
   /* ---------------- học viên làm vé ---------------- */
+  function coCham(t) { return /[。？！.?!]$/.test(t) ? t : t + '。'; }
   function lamVe(n, b, on) {
     const d = VRC.ds[n], goc = d && d.buoi[b];
     // chế độ LUYỆN THÊM (?on=k): bộ câu riêng của mục tiêu k, không gửi cô, làm lại được
@@ -156,7 +161,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
       const c = $('<div class="the"><h1>Trước khi rời lớp 👋</h1><p>Làm ' + B.cau.length + ' câu nhỏ (khoảng 3 phút) để xem hôm nay em đạt mục tiêu nào.</p>' +
         '<div class="nho" style="margin:10px 0 6px">Mục tiêu buổi học</div>' + B.muc.map((x, k) => '<div style="margin:6px 0">🎯 ' + (k + 1) + '. ' + esc(x) + '</div>').join('') +
         '<div style="margin:18px 0 6px">Tên em</div><input id="ten" autocomplete="name" placeholder="Gõ tên của em" value="' + esc(S.ten) + '"><div class="loi" id="loi"></div>' +
-        '<div class="chan"><span class="nho">🔊 Có câu nghe: bật loa nhé</span><button class="chinh" id="bat">Bắt đầu</button></div></div>');
+        '<div class="chan"><span class="nho">🔊 Có câu nghe: em bật loa nhé.</span><button class="chinh" id="bat">Bắt đầu</button></div></div>');
       M.appendChild(c);
       const o = c.querySelector('#ten');
       o.oninput = () => { c.querySelector('#loi').textContent = ''; };
@@ -205,7 +210,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
         const ng = $('<div class="nghe"><button class="phu2">🔊 Nghe</button><button>🐢 Nghe chậm</button></div>');
         ng.children[0].onclick = () => phat(q, false, khongTieng);
         ng.children[1].onclick = () => phat(q, true, khongTieng);
-        function khongTieng() { c.querySelector('#loi').innerHTML = 'Máy chưa đọc được tiếng Trung. Đọc câu: <span class="zh" style="font-size:22px">' + esc(q.noi) + '</span>'; }
+        function khongTieng() { c.querySelector('#loi').innerHTML = 'Máy chưa đọc được tiếng Trung. Câu cần nghe: <span class="zh" style="font-size:22px">' + esc(q.noi) + '</span>'; }
         nd.appendChild(ng);
         const l = $('<div class="luoi"></div>'); nd.appendChild(l);
         chonMot(c, q, q.anh, (a, vi) => { const bt = $('<button class="anh"><b>' + 'ABC'[vi] + '</b><img alt="" src="img/' + esc(a) + '"></button>'); l.appendChild(bt); return bt; });
@@ -216,6 +221,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
         chonMot(c, q, q.chon, (a) => $('<button class="lc ' + (q.vi_chon ? 'vi' : 'zh') + '">' + esc(a) + '</button>'));
       } else if (q.t === 'dung_sai') {
         nd.appendChild($('<div class="cau zh">' + esc(q.zh) + '</div>'));
+        if (q.vi_kem) nd.appendChild($('<div class="cau vn" style="font-size:20px">→ ' + esc(q.vi_kem) + '</div>'));
         const l = $('<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"></div>'); nd.appendChild(l);
         const nuts = [['Đúng', true], ['Sai', false]].map(([t, v]) => { const bt = $('<button style="font-size:22px">' + (v ? '✓ ' : '✗ ') + t + '</button>'); bt.dataset.v = v; l.appendChild(bt); return bt; });
         nuts.forEach(bt => bt.onclick = () => {
@@ -228,13 +234,13 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
       } else if (q.t === 'xep' || q.t === 'thu_tu') {
         const xep = q.t === 'xep', da = [];
         const o = $('<div class="' + (xep ? 'o-xep zh' : '') + '"></div>'); nd.appendChild(o);
-        if (xep) o.appendChild($('<span class="nho" id="gy">Chạm thẻ bên dưới theo đúng thứ tự</span>'));
+        if (xep) o.appendChild($('<span class="nho" id="gy">Chạm thẻ bên dưới theo đúng thứ tự.</span>'));
         const kho = $('<div style="display:flex;flex-wrap:wrap;gap:10px;' + (xep ? '' : 'flex-direction:column') + '"></div>'); nd.appendChild(kho);
         let ds = tron(q.the.map((_, k) => k)); if (ds.every((k, i) => k === i)) ds = ds.reverse();
         const ve = () => {
           o.innerHTML = '';
           if (xep) {
-            if (!da.length) o.appendChild($('<span class="nho">Chạm thẻ bên dưới theo đúng thứ tự</span>'));
+            if (!da.length) o.appendChild($('<span class="nho">Chạm thẻ bên dưới theo đúng thứ tự.</span>'));
             da.forEach((k, j) => { const t = $('<button class="tx zh">' + esc(q.the[k]) + '</button>'); t.onclick = () => { da.splice(j, 1); ve(); }; o.appendChild(t); });
           }
           kho.innerHTML = '';
@@ -262,7 +268,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
           kho.querySelectorAll('button').forEach(x => x.disabled = true); o.querySelectorAll('button').forEach(x => x.disabled = true);
           if (xep) o.classList.add(ok ? 'dung' : 'sai');
           else kho.querySelectorAll('.tt').forEach((x, j) => x.classList.add(ds[j] === da[da.indexOf(ds[j])] && da.indexOf(ds[j]) === ds[j] ? 'dung' : 'sai'));
-          const dap = xep ? esc(q.the.join('')) + (q.vi ? '<div class="nho vn">' + esc(q.vi) + '</div>' : '') : q.the.map((x, i) => (i + 1) + '. ' + esc(x)).join('<br>');
+          const dap = xep ? esc(coCham(q.the.join(''))) + (q.vi ? '<div class="nho vn">' + esc(q.vi) + '</div>' : '') : q.the.map((x, i) => (i + 1) + '. ' + esc(x)).join('<br>');
           ketCau(c, ok, ok ? (xep && q.vi ? '<span class="nho vn">' + esc(q.vi) + '</span>' : '') : dap);
         };
         ch.appendChild(lai); ch.appendChild(kt);
@@ -297,14 +303,14 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
           (dat.length ? '<div>✓ Em đã nắm: ' + dat.map(k => 'mục tiêu ' + (k + 1)).join(', ') + '</div>' : '') +
           '<div>↻ Em cần luyện thêm: <b>' + yeu.map(k => 'mục tiêu ' + (k + 1)).join(', ') + '</b></div>' +
           (loi.some(x => x.note) ? '<div style="margin-top:8px"><b>Chỗ em hay nhầm:</b>' + loi.filter(x => x.note).map(x => '<div style="margin:4px 0">💡 Câu ' + (x.i + 1) + ': ' + esc(x.note) + '</div>').join('') + '</div>' : '') +
-          (ks.length ? '<div class="chan" style="margin-top:12px"><span class="nho">' + soCau + ' câu mới, nhiều dạng, chỉ về phần em cần luyện</span><a href="' + esc(linkLuyen(ks)) + '" target="_blank" rel="noopener"><button class="chinh">💪 Làm bài luyện của em</button></a></div>' : '') + '</div>';
+          (ks.length ? '<div class="chan" style="margin-top:12px"><span class="nho">' + soCau + ' câu mới, nhiều dạng, chỉ về phần em cần luyện.</span><a href="' + esc(linkLuyen(ks)) + '" target="_blank" rel="noopener"><button class="chinh">💪 Làm bài luyện của em</button></a></div>' : '') + '</div>';
       }
       M.innerHTML = '';
       const c = $('<div class="the"><div class="chan" style="margin:0"><div><h1 style="margin:0">' + (tong === B.cau.length ? 'Tuyệt vời, ' : 'Xong rồi, ') + esc(S.ten) + '!</h1><div class="nho">Kết quả theo mục tiêu buổi học</div></div><div style="text-align:right"><div class="so-lon">' + tong + '/' + B.cau.length + '</div><div class="nho">câu đúng</div></div></div>' +
         B.muc.map((m, k) => { const dat = g[k][0] === g[k][1]; return '<div class="kq ' + (dat ? 'dat' : 'on') + '" style="display:block"><div class="chan" style="margin:0"><span>' + (k + 1) + '. ' + esc(m) + '</span><b style="white-space:nowrap">' + (dat ? '✓ Đạt' : '↻ Ôn lại') + ' ' + g[k][0] + '/' + g[k][1] + '</b></div>' +
           '</div>'; }).join('') + rieng() +
         '<h2 style="margin-top:22px">Em thấy hôm nay thế nào?</h2><div class="tdg"><button data-v="1">😟 Còn khó</button><button data-v="2">🙂 Tạm ổn</button><button data-v="3">😎 Chắc rồi</button></div>' +
-        '<div style="margin:16px 0 6px">Điều em còn thắc mắc (không bắt buộc)</div><textarea id="tm" placeholder="Ví dụ: em chưa phân biệt 看上去 và 看起来"></textarea>' +
+        '<div style="margin:16px 0 6px">Điều em còn thắc mắc (không bắt buộc)</div><textarea id="tm" placeholder="Ví dụ: Em chưa phân biệt 看上去 và 看起来."></textarea>' +
         '<div class="loi" id="loi"></div><div class="chan"><span class="nho" id="tt"></span><button class="chinh" id="gui">Gửi cho cô</button></div><div id="ma"></div></div>');
       M.appendChild(c);
       c.querySelectorAll('.tdg button').forEach(bt => bt.onclick = () => { tdg = +bt.dataset.v; c.querySelectorAll('.tdg button').forEach(x => x.classList.toggle('chon', x === bt)); c.querySelector('#loi').textContent = ''; });
@@ -471,7 +477,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
         const td = [1, 2, 3].map(k => r.filter(x => x.tdg === k).length);
         const yeu = cDung.map((x, k) => [x, k]).sort((a, b2) => a[0] - b2[0])[0];
         const qy = B.cau[yeu[1]];
-        const moTa = (q) => esc(q.hoi) + (q.zh ? ' <span class="zh">' + esc(q.zh) + '</span>' : q.noi ? ' <span class="zh">🔊 ' + esc(q.noi) + '</span>' : q.the ? ' <span class="zh">' + esc(q.the.join(' / ')) + '</span>' : '');
+        const moTa = (q) => esc(q.hoi) + (q.zh ? ' <span class="zh">' + esc(q.zh) + (q.vi_kem ? ' = ' + esc(q.vi_kem) : '') + '</span>' : q.noi ? ' <span class="zh">🔊 ' + esc(q.noi) + '</span>' : q.the ? ' <span class="zh">' + esc(q.the.join(' / ')) + '</span>' : '');
         out.innerHTML = phanTich(B, r, ten, n, b) + '<div class="the"><div class="chan" style="margin:0"><h2 style="margin:0">Số liệu chi tiết Bài ' + n + ' buổi ' + b + '</h2><div><span class="so-lon">' + r.length + '</span> <span class="nho">học viên đã nộp</span></div></div>' +
           '<h2 style="margin-top:20px">Mục tiêu đạt</h2>' + B.muc.map((m, k) => '<div class="hang"><div>' + (k + 1) + '. ' + esc(m) + '<div class="thanh"><i style="width:' + pct(gDat[k], r.length) + '%"></i></div></div><b>' + pct(gDat[k], r.length) + '%</b></div>').join('') +
           (yeu[0] < r.length ? '<div class="kq on" style="margin-top:18px"><span>Chữa nhanh câu sai nhiều nhất: <b>câu ' + (yeu[1] + 1) + '</b> (' + pct(r.length - yeu[0], r.length) + '% sai)<br><span style="color:var(--chu)">' + moTa(qy) + '</span></span></div>' : '<div class="kq dat" style="margin-top:18px">Cả lớp làm đúng hết các câu 🎉</div>') +
