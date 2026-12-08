@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vé ra cửa HSK 3</title>
+<style>
+:root{--do:#C00000;--do2:#FDECEC;--xanh:#1E7B45;--xanh2:#E6F4EA;--vang:#9A6700;--vang2:#FFF4D6;--lam:#1F6FB2;--lam2:#E8F1FA;--chu:#2B2B2B;--mo:#6B6B6B;--nen:#F7F3EC;--the:#FFFFFF;--vien:#E4DCCB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--nen);color:var(--chu);font:18px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.zh{font-family:"KaiTi","STKaiti","Kaiti SC","BiauKai",serif;letter-spacing:.5px}
+header{background:var(--do);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px}
+header .ten{font-size:18px;font-weight:600}header .phu{font-size:15px;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:16px 16px 40px}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:18px;padding:22px 24px;margin:14px 0}
+h1{font-size:26px;margin:4px 0 8px}h2{font-size:21px;margin:4px 0 12px}
+.nhan{display:inline-block;font-size:15px;padding:4px 12px;border-radius:99px;background:var(--lam2);color:var(--lam);font-weight:600}
+.cham{display:flex;gap:6px;margin:6px 0 2px}.cham i{flex:1;height:8px;border-radius:4px;background:#E2D9C8}.cham i.qua{background:var(--lam)}.cham i.dang{background:#9CC2E8}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--vien);background:#fff;color:var(--chu);border-radius:14px;padding:12px 18px;min-height:52px}
+button:active{transform:scale(.98)}
+.chinh{background:var(--do);border-color:var(--do);color:#fff;font-weight:600;font-size:19px;padding:14px 26px}
+.phu2{background:var(--lam2);border-color:#BFD6EE;color:var(--lam);font-weight:600}
+.lc{display:block;width:100%;text-align:left;margin:10px 0;font-size:22px;padding:14px 18px}
+.lc.vi{font-size:19px}
+.dung{background:var(--xanh2)!important;border-color:var(--xanh)!important;color:var(--xanh)}
+.sai{background:var(--do2)!important;border-color:var(--do)!important;color:var(--do)}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:12px}
+.anh{padding:6px;border-radius:16px;position:relative}.anh img{width:100%;border-radius:12px;display:block;aspect-ratio:3/2;object-fit:cover}
+.anh b{position:absolute;left:14px;top:12px;background:#fff;border-radius:99px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1.5px solid var(--vien)}
+.tranh{width:100%;max-height:360px;object-fit:contain;border-radius:14px;background:#F1ECE2}
+.cau{font-size:30px;margin:10px 0 6px}
+.o-xep{min-height:72px;border:2px dashed #CDBFA6;border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.tx{font-size:24px;padding:10px 16px;min-height:54px}.tx.da{visibility:hidden}
+.o-xep .tx{background:var(--lam2);border-color:#BFD6EE}
+.tt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;font-size:22px}
+.tt .so{width:38px;height:38px;border-radius:50%;border:2px solid var(--vien);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;font-family:Arial}
+.tt.chon .so{background:var(--lam);border-color:var(--lam);color:#fff}
+.nghe{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.goi{font-size:16px;color:var(--mo)}
+.loi{color:var(--do);font-size:16px;min-height:22px;margin:8px 0 0}
+.chan{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.kq{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;margin:10px 0;font-size:18px}
+.kq.dat{background:var(--xanh2);color:var(--xanh)}.kq.on{background:var(--vang2);color:var(--vang)}
+.tdg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tdg button{font-size:17px;padding:12px 6px}.tdg button.chon{background:var(--lam);color:#fff;border-color:var(--lam)}
+input,textarea,select{font:inherit;font-size:19px;width:100%;padding:12px 14px;border:1.5px solid var(--vien);border-radius:12px;background:#fff}
+textarea{min-height:80px}
+.ma{font-family:Menlo,Consolas,monospace;font-size:17px;background:#F1ECE2;border-radius:10px;padding:10px 12px;word-break:break-all}
+.nho{font-size:16px;color:var(--mo)}
+.so-lon{font-size:44px;font-weight:700;line-height:1}
+.bang{width:100%;border-collapse:collapse;font-size:17px}.bang td,.bang th{padding:8px 6px;border-bottom:1px solid var(--vien);text-align:left;vertical-align:top}
+.thanh{height:14px;background:#EEE6D6;border-radius:7px;overflow:hidden}.thanh i{display:block;height:100%;background:var(--xanh)}
+.hang{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center;margin:10px 0}
+a{color:var(--lam)}
+.vn{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
+@media (max-width:560px){.cau{font-size:25px}.lc{font-size:20px}h1{font-size:22px}.the{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header><div style="font-size:26px">🎫</div><div><div class="ten" id="hTen">Vé ra cửa</div><div class="phu" id="hPhu">Kiểm tra cuối buổi HSK 3</div></div></header>
+<main id="m"></main>
+<script>
+window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
+</script>
+<script src="config.js"></script>
+<script>
+(function () {
+  const Q = new URLSearchParams(location.search);
+  const CFG = window.VRC_CFG || {};
+  const M = document.getElementById('m');
+  const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const tron = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const homNay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const boCham = (s) => s.replace(/[\s，。！？、,.!?]/g, '');
+
+  function napBai(n, xong) {
+    if (VRC.ds[n]) return xong();
+    const s = document.createElement('script'); s.src = 'data/bai' + n + '.js?v=1';
+    s.onload = xong; s.onerror = () => { M.innerHTML = '<div class="the">Chưa có dữ liệu Bài ' + esc(n) + '.</div>'; };
+    document.head.appendChild(s);
+  }
+
+  /* ---------------- đọc tiếng Trung bằng giọng máy ---------------- */
+  let giong = null;
+  function timGiong() {
+    const v = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    giong = v.find(x => /zh[-_]CN/i.test(x.lang)) || v.find(x => /^zh/i.test(x.lang)) || null;
+  }
+  if (window.speechSynthesis) { timGiong(); speechSynthesis.onvoiceschanged = timGiong; }
+  function doc(text, cham) {
+    if (!window.speechSynthesis) return false;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (giong) u.voice = giong; u.rate = cham ? 0.6 : 0.85;
+    speechSynthesis.speak(u); return true;
+  }
+
+  /* ---------------- mục lục ---------------- */
+  function mucLuc() {
+    const bai = CFG.bai_co || [1]; let i = 0;
+    const ve = [];
+    const tiep = () => {
+      if (i < bai.length) return napBai(bai[i++], tiep);
+      M.innerHTML = '';
+      M.appendChild($('<div class="the"><h1>Vé ra cửa HSK 3</h1><p class="nho">Cuối buổi: chép link của buổi rồi dán vào khung chat lớp. Học viên làm 3–4 phút, kết quả tự gửi về Google Sheet của cô.</p><p><a href="?gv=1">→ Trang giáo viên (xem kết quả cả lớp)</a></p></div>'));
+      for (const n of bai) {
+        const d = VRC.ds[n]; if (!d) continue;
+        const c = $('<div class="the"><h2>Bài ' + n + ' <span class="zh">' + esc(d.ten) + '</span></h2></div>');
+        for (const b of Object.keys(d.buoi)) {
+          const url = location.origin + location.pathname + '?bai=' + n + '&buoi=' + b;
+          const r = $('<div class="chan" style="margin-top:8px"><div><b>Buổi ' + b + '</b><div class="nho">' + d.buoi[b].muc.map(esc).join('<br>') + '</div></div><div style="display:flex;gap:8px"><a href="' + esc(url) + '"><button>Mở thử</button></a><button class="phu2">Chép link</button></div></div>');
+          r.querySelector('.phu2').onclick = (e) => { navigator.clipboard && navigator.clipboard.writeText(url); e.target.textContent = 'Đã chép ✓'; };
+          c.appendChild(r);
+        }
+        M.appendChild(c);
+      }
+    };
+    tiep();
+  }
+
+  /* ---------------- học viên làm vé ---------------- */
+  function lamVe(n, b) {
+    const d = VRC.ds[n], B = d && d.buoi[b];
+    if (!B) { M.innerHTML = '<div class="the">Không tìm thấy vé Bài ' + esc(n) + ' buổi ' + esc(b) + '.</div>'; return; }
+    const VE = n + '-' + b;
+    document.getElementById('hTen').textContent = 'Vé ra cửa: Bài ' + n + ', buổi ' + b;
+    document.getElementById('hPhu').innerHTML = '<span class="zh">' + esc(d.ten) + '</span>';
+    const S = { ten: localStorage.getItem('vrc_ten') || '', i: 0, dung: [], bd: 0 };
+
+    function moDau() {
+      M.innerHTML = '';
+      const c = $('<div class="the"><h1>Trước khi rời lớp 👋</h1><p>Làm ' + B.cau.length + ' câu nhỏ (khoảng 3 phút) để xem hôm nay em đạt mục tiêu nào.</p>' +
+        '<div class="nho" style="margin:10px 0 6px">Mục tiêu buổi học</div>' + B.muc.map((x, k) => '<div style="margin:6px 0">🎯 ' + (k + 1) + '. ' + esc(x) + '</div>').join('') +
+        '<div style="margin:18px 0 6px">Tên em</div><input id="ten" autocomplete="name" placeholder="Gõ tên của em" value="' + esc(S.ten) + '"><div class="loi" id="loi"></div>' +
+        '<div class="chan"><span class="nho">🔊 Có câu nghe: bật loa nhé</span><button class="chinh" id="bat">Bắt đầu</button></div></div>');
+      M.appendChild(c);
+      const o = c.querySelector('#ten');
+      o.oninput = () => { c.querySelector('#loi').textContent = ''; };
+      c.querySelector('#bat').onclick = () => {
+        const t = o.value.trim();
+        if (!t) { c.querySelector('#loi').textContent = 'Em gõ tên trước đã nhé.'; o.focus(); return; }
+        S.ten = t; localStorage.setItem('vrc_ten', t); S.bd = Date.now(); S.i = 0; S.dung = []; cau();
+      };
+    }
+
+    function khung(q) {
+      M.innerHTML = '';
+      const c = $('<div class="the"><div class="cham">' + B.cau.map((_, k) => '<i class="' + (k < S.i ? 'qua' : k === S.i ? 'dang' : '') + '"></i>').join('') + '</div>' +
+        '<div class="nho" style="margin:4px 0 10px">Câu ' + (S.i + 1) + '/' + B.cau.length + '</div>' +
+        '<span class="nhan">🎯 ' + esc(B.muc[q.g]) + '</span><h2 style="margin-top:14px">' + esc(q.hoi) + '</h2><div id="nd"></div><div class="loi" id="loi"></div><div class="chan" id="chan"></div></div>');
+      M.appendChild(c); return c;
+    }
+
+    function ketCau(c, ok, hien) {
+      S.dung[S.i] = ok ? 1 : 0;
+      const ch = c.querySelector('#chan');
+      ch.innerHTML = '';
+      ch.appendChild($('<div style="font-size:19px;font-weight:600;color:' + (ok ? 'var(--xanh)' : 'var(--do)') + '">' + (ok ? '✓ Đúng rồi!' : '✗ Chưa đúng') + (hien ? '<div class="zh" style="font-weight:400;font-size:21px;color:var(--chu)">' + hien + '</div>' : '') + '</div>'));
+      const nx = $('<button class="chinh">' + (S.i < B.cau.length - 1 ? 'Câu tiếp →' : 'Xem kết quả →') + '</button>');
+      nx.onclick = () => { S.i++; S.i < B.cau.length ? cau() : ketQua(); };
+      ch.appendChild(nx); nx.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function chonMot(c, q, cacLc, veNut) {
+      const nd = c.querySelector('#nd');
+      const thuTu = tron(cacLc.map((_, k) => k));
+      const nuts = thuTu.map((k, vi) => { const bt = veNut(cacLc[k], vi); bt.dataset.k = k; if (!bt.isConnected) nd.appendChild(bt); return bt; });
+      nuts.forEach(bt => bt.onclick = () => {
+        nuts.forEach(x => x.disabled = true);
+        const ok = +bt.dataset.k === 0;
+        bt.classList.add(ok ? 'dung' : 'sai');
+        if (!ok) nuts.find(x => +x.dataset.k === 0).classList.add('dung');
+        ketCau(c, ok);
+      });
+    }
+
+    function cau() {
+      const q = B.cau[S.i], c = khung(q), nd = c.querySelector('#nd');
+      if (q.t === 'nghe_tranh') {
+        const ng = $('<div class="nghe"><button class="phu2">🔊 Nghe</button><button>🐢 Nghe chậm</button></div>');
+        const coTieng = !!window.speechSynthesis;
+        ng.children[0].onclick = () => { if (!doc(q.noi)) khongTieng(); };
+        ng.children[1].onclick = () => { if (!doc(q.noi, true)) khongTieng(); };
+        function khongTieng() { c.querySelector('#loi').innerHTML = 'Máy chưa đọc được tiếng Trung. Đọc câu: <span class="zh" style="font-size:22px">' + esc(q.noi) + '</span>'; }
+        nd.appendChild(ng);
+        const l = $('<div class="luoi"></div>'); nd.appendChild(l);
+        chonMot(c, q, q.anh, (a, vi) => { const bt = $('<button class="anh"><b>' + 'ABC'[vi] + '</b><img alt="" src="img/' + esc(a) + '"></button>'); l.appendChild(bt); return bt; });
+        if (coTieng) setTimeout(() => doc(q.noi), 400);
+      } else if (q.t === 'chon' || q.t === 'tranh_cau') {
+        if (q.anh) nd.appendChild($('<img class="tranh" alt="" src="img/' + esc(q.anh) + '">'));
+        if (q.zh) nd.appendChild($('<div class="cau zh">' + esc(q.zh) + '</div>'));
+        chonMot(c, q, q.chon, (a) => $('<button class="lc ' + (q.vi_chon ? 'vi' : 'zh') + '">' + esc(a) + '</button>'));
+      } else if (q.t === 'dung_sai') {
+        nd.appendChild($('<div class="cau zh">' + esc(q.zh) + '</div>'));
+        const l = $('<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"></div>'); nd.appendChild(l);
+        const nuts = [['Đúng', true], ['Sai', false]].map(([t, v]) => { const bt = $('<button style="font-size:22px">' + (v ? '✓ ' : '✗ ') + t + '</button>'); bt.dataset.v = v; l.appendChild(bt); return bt; });
+        nuts.forEach(bt => bt.onclick = () => {
+          nuts.forEach(x => x.disabled = true);
+          const ok = (bt.dataset.v === 'true') === q.dung;
+          bt.classList.add(ok ? 'dung' : 'sai'); if (!ok) nuts.find(x => (x.dataset.v === 'true') === q.dung).classList.add('dung');
+          ketCau(c, ok);
+        });
+      } else if (q.t === 'xep' || q.t === 'thu_tu') {
+        const xep = q.t === 'xep', da = [];
+        const o = $('<div class="' + (xep ? 'o-xep zh' : '') + '"></div>'); nd.appendChild(o);
+        if (xep) o.appendChild($('<span class="nho" id="gy">Chạm thẻ bên dưới theo đúng thứ tự</span>'));
+        const kho = $('<div style="display:flex;flex-wrap:wrap;gap:10px;' + (xep ? '' : 'flex-direction:column') + '"></div>'); nd.appendChild(kho);
+        let ds = tron(q.the.map((_, k) => k)); if (ds.every((k, i) => k === i)) ds = ds.reverse();
+        const ve = () => {
+          o.innerHTML = '';
+          if (xep) {
+            if (!da.length) o.appendChild($('<span class="nho">Chạm thẻ bên dưới theo đúng thứ tự</span>'));
+            da.forEach((k, j) => { const t = $('<button class="tx zh">' + esc(q.the[k]) + '</button>'); t.onclick = () => { da.splice(j, 1); ve(); }; o.appendChild(t); });
+          }
+          kho.innerHTML = '';
+          ds.forEach(k => {
+            if (xep) {
+              const t = $('<button class="tx zh' + (da.includes(k) ? ' da' : '') + '">' + esc(q.the[k]) + '</button>');
+              t.onclick = () => { da.push(k); c.querySelector('#loi').textContent = ''; ve(); }; kho.appendChild(t);
+            } else {
+              const vt = da.indexOf(k);
+              const t = $('<button class="tt zh' + (vt >= 0 ? ' chon' : '') + '"><span class="so">' + (vt >= 0 ? vt + 1 : '') + '</span><span>' + esc(q.the[k]) + '</span></button>');
+              t.onclick = () => { vt >= 0 ? da.splice(vt) : da.push(k); c.querySelector('#loi').textContent = ''; ve(); }; kho.appendChild(t);
+            }
+          });
+        };
+        ve();
+        const ch = c.querySelector('#chan');
+        const lai = $('<button>↺ Làm lại</button>'), kt = $('<button class="chinh">Kiểm tra</button>');
+        lai.onclick = () => { da.length = 0; ve(); };
+        kt.onclick = () => {
+          if (da.length < q.the.length) { c.querySelector('#loi').textContent = xep ? 'Em xếp hết các thẻ trước đã nhé.' : 'Em đánh số hết các việc trước đã nhé.'; return; }
+          const ghep = da.map(k => q.the[k]).join('');
+          const dungCau = [q.the.join('')].concat(q.cung_dung || []).map(boCham);
+          const ok = xep ? dungCau.includes(boCham(ghep)) : da.every((k, i) => k === i);
+          kho.querySelectorAll('button').forEach(x => x.disabled = true); o.querySelectorAll('button').forEach(x => x.disabled = true);
+          if (xep) o.classList.add(ok ? 'dung' : 'sai');
+          else kho.querySelectorAll('.tt').forEach((x, j) => x.classList.add(ds[j] === da[da.indexOf(ds[j])] && da.indexOf(ds[j]) === ds[j] ? 'dung' : 'sai'));
+          const dap = xep ? esc(q.the.join('')) + (q.vi ? '<div class="nho vn">' + esc(q.vi) + '</div>' : '') : q.the.map((x, i) => (i + 1) + '. ' + esc(x)).join('<br>');
+          ketCau(c, ok, ok ? (xep && q.vi ? '<span class="nho vn">' + esc(q.vi) + '</span>' : '') : dap);
+        };
+        ch.appendChild(lai); ch.appendChild(kt);
+      }
+    }
+
+    function ketQua() {
+      const tong = S.dung.reduce((a, x) => a + x, 0);
+      const g = B.muc.map((_, k) => { const r = B.cau.map((q, i) => q.g === k ? S.dung[i] : null).filter(x => x !== null); return [r.reduce((a, x) => a + x, 0), r.length]; });
+      const giay = Math.round((Date.now() - S.bd) / 1000);
+      let tdg = 0;
+      M.innerHTML = '';
+      const c = $('<div class="the"><div class="chan" style="margin:0"><div><h1 style="margin:0">' + (tong === B.cau.length ? 'Tuyệt vời, ' : 'Xong rồi, ') + esc(S.ten) + '!</h1><div class="nho">Kết quả theo mục tiêu buổi học</div></div><div style="text-align:right"><div class="so-lon">' + tong + '/' + B.cau.length + '</div><div class="nho">câu đúng</div></div></div>' +
+        B.muc.map((m, k) => { const dat = g[k][0] === g[k][1]; return '<div class="kq ' + (dat ? 'dat' : 'on') + '"><span>' + (k + 1) + '. ' + esc(m) + '</span><b style="white-space:nowrap">' + (dat ? '✓ Đạt' : '↻ Ôn lại') + ' ' + g[k][0] + '/' + g[k][1] + '</b></div>'; }).join('') +
+        '<h2 style="margin-top:22px">Em thấy hôm nay thế nào?</h2><div class="tdg"><button data-v="1">😟 Còn khó</button><button data-v="2">🙂 Tạm ổn</button><button data-v="3">😎 Chắc rồi</button></div>' +
+        '<div style="margin:16px 0 6px">Điều em còn thắc mắc (không bắt buộc)</div><textarea id="tm" placeholder="Ví dụ: em chưa phân biệt 看上去 và 看起来"></textarea>' +
+        '<div class="loi" id="loi"></div><div class="chan"><span class="nho" id="tt"></span><button class="chinh" id="gui">Gửi cho cô</button></div><div id="ma"></div></div>');
+      M.appendChild(c);
+      c.querySelectorAll('.tdg button').forEach(bt => bt.onclick = () => { tdg = +bt.dataset.v; c.querySelectorAll('.tdg button').forEach(x => x.classList.toggle('chon', x === bt)); c.querySelector('#loi').textContent = ''; });
+      c.querySelector('#gui').onclick = () => {
+        if (!tdg) { c.querySelector('#loi').textContent = 'Em chọn một ô "hôm nay thế nào" trước đã nhé.'; return; }
+        const tm = c.querySelector('#tm').value.trim();
+        const kq = { v: VE, d: S.dung, g, s: giay, ngay: homNay() };
+        const ma = 'VE ' + VE + ' | ' + S.ten + ' | ' + tong + '/' + B.cau.length + ' | ' + S.dung.map(x => x ? '✓' : '✗').join('') + ' | ' + ['', 'khó', 'tạm', 'chắc'][tdg];
+        const bt = c.querySelector('#gui'); bt.disabled = true; bt.textContent = 'Đang gửi…';
+        const hienMa = (tb) => {
+          c.querySelector('#ma').innerHTML = '<p>' + tb + '</p><div class="ma" id="mm">' + esc(ma) + '</div><div class="chan"><span></span><button class="phu2" id="chep">Chép mã</button></div>';
+          c.querySelector('#chep').onclick = (e) => { navigator.clipboard && navigator.clipboard.writeText(ma); e.target.textContent = 'Đã chép ✓'; };
+        };
+        if (!CFG.form) { bt.textContent = 'Xong'; hienMa('Em chép mã này rồi dán vào khung chat của lớp nhé:'); return; }
+        const f = new URLSearchParams();
+        f.append(CFG.o_ten, S.ten); f.append(CFG.o_ve, VE); f.append(CFG.o_kq, JSON.stringify(kq)); f.append(CFG.o_tdg, String(tdg)); if (CFG.o_tm) f.append(CFG.o_tm, tm);
+        fetch(CFG.form, { method: 'POST', mode: 'no-cors', body: f })
+          .then(() => { bt.textContent = 'Đã gửi ✓'; c.querySelector('#tt').textContent = 'Cô đã nhận được kết quả của em. Cảm ơn em!'; })
+          .catch(() => { bt.textContent = 'Chưa gửi được'; hienMa('Mạng đang lỗi. Em chép mã này rồi dán vào khung chat của lớp nhé:'); });
+      };
+    }
+    moDau();
+  }
+
+  /* ---------------- trang giáo viên ---------------- */
+  function giaoVien() {
+    document.getElementById('hTen').textContent = 'Vé ra cửa: trang giáo viên';
+    document.getElementById('hPhu').textContent = 'Kết quả cả lớp (đọc từ Google Sheet của cô)';
+    const bai = CFG.bai_co || [1]; let i = 0;
+    const tiep = () => { if (i < bai.length) return napBai(bai[i++], tiep); dung(); };
+    tiep();
+    function dung() {
+      const ves = []; bai.forEach(n => { const d = VRC.ds[n]; if (d) Object.keys(d.buoi).forEach(b => ves.push([n + '-' + b, 'Bài ' + n + ' buổi ' + b])); });
+      M.innerHTML = '';
+      const c = $('<div class="the"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="nho">Vé</div><select id="ve">' + ves.map(v => '<option value="' + v[0] + '">' + v[1] + '</option>').join('') + '</select></div>' +
+        '<div><div class="nho">Ngày</div><select id="ngay"><option value="nay">Hôm nay</option><option value="all">Tất cả</option></select></div></div>' +
+        '<div style="margin-top:12px" class="nho">Mã Google Sheet (lưu trên máy này, không nằm trong trang)</div><input id="sid" placeholder="Dán link hoặc mã của Sheet kết quả">' +
+        '<div class="chan"><label class="nho"><input type="checkbox" id="hienTen" style="width:auto"> Hiện tên học viên</label><div style="display:flex;gap:8px"><button id="mau">Xem dữ liệu mẫu</button><button class="chinh" id="tai">Tải kết quả</button></div></div><div class="loi" id="loi"></div></div>');
+      M.appendChild(c);
+      const out = $('<div></div>'); M.appendChild(out);
+      const sid = c.querySelector('#sid'); sid.value = localStorage.getItem('vrc_sheet') || '';
+      const v0 = Q.get('ve'); if (v0) c.querySelector('#ve').value = v0;
+      let hang = [], hen = null;
+      const layId = (s) => { const m = s.match(/\/d\/([a-zA-Z0-9_-]{20,})/); return m ? m[1] : s.trim(); };
+      c.querySelector('#tai').onclick = () => {
+        const id = layId(sid.value);
+        if (!id) { c.querySelector('#loi').textContent = 'Dán link Google Sheet kết quả trước đã.'; return; }
+        localStorage.setItem('vrc_sheet', id); c.querySelector('#loi').textContent = '';
+        const tai = () => fetch('https://docs.google.com/spreadsheets/d/' + id + '/gviz/tq?tqx=out:csv&_=' + Date.now())
+          .then(r => r.text()).then(t => { if (/^\s*</.test(t)) throw 0; hang = docCsv(t); ve(); })
+          .catch(() => { c.querySelector('#loi').textContent = 'Không đọc được Sheet. Kiểm tra Sheet đã chia sẻ "Bất kỳ ai có đường liên kết đều xem được".'; });
+        tai(); clearInterval(hen); hen = setInterval(tai, 15000);
+      };
+      c.querySelector('#mau').onclick = () => { clearInterval(hen); hang = mau(c.querySelector('#ve').value); ve(); };
+      ['ve', 'ngay', 'hienTen'].forEach(x => c.querySelector('#' + x).onchange = ve);
+
+      function docCsv(t) {
+        const r = []; let f = [], s = '', q = false;
+        for (let k = 0; k < t.length; k++) {
+          const ch = t[k];
+          if (q) { if (ch === '"') { if (t[k + 1] === '"') { s += '"'; k++; } else q = false; } else s += ch; }
+          else if (ch === '"') q = true; else if (ch === ',') { f.push(s); s = ''; } else if (ch === '\n') { f.push(s); r.push(f); f = []; s = ''; } else if (ch !== '\r') s += ch;
+        }
+        if (s || f.length) { f.push(s); r.push(f); }
+        const h = r.shift() || [];
+        const cot = (re) => h.findIndex(x => re.test(x));
+        const iT = cot(/tên/i), iV = cot(/^vé/i), iK = cot(/kết quả/i), iD = cot(/tự đánh giá/i), iM = cot(/thắc mắc/i);
+        return r.map(x => { let kq = null; try { kq = JSON.parse(x[iK]); } catch (e) { } return kq && { ten: x[iT] || '', ve: x[iV] || kq.v, kq, tdg: +x[iD] || 0, tm: iM >= 0 ? x[iM] : '' }; }).filter(Boolean);
+      }
+      function mau(ve) {
+        const [n, b] = ve.split('-'), B = VRC.ds[n].buoi[b], ten = ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Khánh', 'Linh', 'Minh', 'Ngọc', 'Phúc'];
+        return ten.map(t => { const d = B.cau.map((_, k) => Math.random() < (k === 3 ? 0.45 : 0.85) ? 1 : 0); const g = B.muc.map((_, k) => { const r = B.cau.map((q, i) => q.g === k ? d[i] : null).filter(x => x !== null); return [r.reduce((a, x) => a + x, 0), r.length]; });
+          return { ten: t, ve, kq: { v: ve, d, g, s: 150 + Math.round(Math.random() * 90), ngay: homNay() }, tdg: 1 + Math.floor(Math.random() * 3), tm: Math.random() < 0.25 ? 'Em chưa rõ khi nào dùng 看上去' : '' }; });
+      }
+      function ve() {
+        const v = c.querySelector('#ve').value, [n, b] = v.split('-'), B = VRC.ds[n].buoi[b];
+        const nay = c.querySelector('#ngay').value === 'nay', ten = c.querySelector('#hienTen').checked;
+        let r = hang.filter(x => x.ve === v && (!nay || x.kq.ngay === homNay()));
+        const moi = {}; r.forEach(x => moi[x.ten.toLowerCase()] = x); r = Object.values(moi);
+        if (!r.length) { out.innerHTML = '<div class="the">Chưa có học viên nào nộp vé này' + (nay ? ' hôm nay' : '') + '.</div>'; return; }
+        const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+        const gDat = B.muc.map((_, k) => r.filter(x => x.kq.g[k] && x.kq.g[k][0] === x.kq.g[k][1]).length);
+        const cDung = B.cau.map((_, k) => r.filter(x => x.kq.d[k]).length);
+        const td = [1, 2, 3].map(k => r.filter(x => x.tdg === k).length);
+        const yeu = cDung.map((x, k) => [x, k]).sort((a, b2) => a[0] - b2[0])[0];
+        const qy = B.cau[yeu[1]];
+        const moTa = (q) => esc(q.hoi) + (q.zh ? ' <span class="zh">' + esc(q.zh) + '</span>' : q.noi ? ' <span class="zh">🔊 ' + esc(q.noi) + '</span>' : q.the ? ' <span class="zh">' + esc(q.the.join(' / ')) + '</span>' : '');
+        out.innerHTML = '<div class="the"><div class="chan" style="margin:0"><h2 style="margin:0">Bài ' + n + ' buổi ' + b + '</h2><div><span class="so-lon">' + r.length + '</span> <span class="nho">học viên đã nộp</span></div></div>' +
+          '<h2 style="margin-top:20px">Mục tiêu đạt</h2>' + B.muc.map((m, k) => '<div class="hang"><div>' + (k + 1) + '. ' + esc(m) + '<div class="thanh"><i style="width:' + pct(gDat[k], r.length) + '%"></i></div></div><b>' + pct(gDat[k], r.length) + '%</b></div>').join('') +
+          (yeu[0] < r.length ? '<div class="kq on" style="margin-top:18px"><span>Chữa nhanh câu sai nhiều nhất: <b>câu ' + (yeu[1] + 1) + '</b> (' + pct(r.length - yeu[0], r.length) + '% sai)<br><span style="color:var(--chu)">' + moTa(qy) + '</span></span></div>' : '<div class="kq dat" style="margin-top:18px">Cả lớp làm đúng hết các câu 🎉</div>') +
+          '<h2 style="margin-top:20px">Từng câu</h2><table class="bang">' + B.cau.map((q, k) => '<tr><td style="width:40px">' + (k + 1) + '</td><td>' + moTa(q) + '</td><td style="width:70px;text-align:right"><b>' + pct(cDung[k], r.length) + '%</b></td></tr>').join('') + '</table>' +
+          '<h2 style="margin-top:20px">Học viên tự đánh giá</h2><div class="tdg"><div class="kq on" style="justify-content:center">😟 ' + td[0] + '</div><div class="kq on" style="justify-content:center;background:var(--lam2);color:var(--lam)">🙂 ' + td[1] + '</div><div class="kq dat" style="justify-content:center">😎 ' + td[2] + '</div></div>' +
+          (r.some(x => x.tm) ? '<h2 style="margin-top:20px">Thắc mắc</h2>' + r.filter(x => x.tm).map(x => '<div class="kq" style="background:#F1ECE2">💬 ' + esc(x.tm) + (ten ? ' <span class="nho">(' + esc(x.ten) + ')</span>' : '') + '</div>').join('') : '') +
+          (ten ? '<h2 style="margin-top:20px">Từng học viên</h2><table class="bang">' + r.map(x => '<tr><td>' + esc(x.ten) + '</td><td>' + x.kq.d.map(y => y ? '✓' : '✗').join(' ') + '</td><td>' + x.kq.g.map((y, k) => (y[0] === y[1] ? '✓' : '↻') + (k + 1)).join(' ') + '</td><td>' + ['', '😟', '🙂', '😎'][x.tdg] + '</td></tr>').join('') + '</table>' : '') + '</div>';
+      }
+    }
+  }
+
+  if (Q.get('gv')) giaoVien();
+  else if (Q.get('bai') && Q.get('buoi')) napBai(Q.get('bai'), () => lamVe(Q.get('bai'), Q.get('buoi')));
+  else mucLuc();
+})();
+</script>
+</body>
+</html>
