@@ -344,6 +344,8 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
     tiep();
     function dung() {
       const ves = []; bai.forEach(n => { const d = VRC.ds[n]; if (d) Object.keys(d.buoi).forEach(b => ves.push([n + '-' + b, 'Bài ' + n + ' buổi ' + b])); });
+      /* vé 5 phút (mã N-M-5p): đủ 18 bài x 2 buổi, tên mục tiêu đọc từ ve5/data khi cần */
+      for (let n = 1; n <= 18; n++) for (const b of [1, 2]) ves.push([n + '-' + b + '-5p', 'Bài ' + n + ' buổi ' + b + ' (5 phút)']);
       M.innerHTML = '';
       const c = $('<div class="the"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="nho">Vé</div><select id="ve">' + ves.map(v => '<option value="' + v[0] + '">' + v[1] + '</option>').join('') + '</select></div>' +
         '<div><div class="nho">Ngày</div><select id="ngay"><option value="nay">Hôm nay</option><option value="all">Tất cả</option></select></div></div>' +
@@ -381,6 +383,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
         return r.map(x => { let kq = null; try { kq = JSON.parse(x[iK]); } catch (e) { } return kq && { ten: x[iT] || '', ve: x[iV] || kq.v, kq, tdg: +x[iD] || 0, tm: iM >= 0 ? x[iM] : '' }; }).filter(Boolean);
       }
       function mau(ve) {
+        if (/-5p$/.test(ve)) return ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Linh'].map(t => { const g = [0, 1].map(() => [2 + Math.floor(Math.random() * 2), 3]); const tdg = 1 + Math.floor(Math.random() * 3); return { ten: t, ve, kq: { v: ve, g, noi: '我跟妈妈长得很像。', s: 200, ngay: homNay() }, tdg, tm: '' }; });
         const [n, b] = ve.split('-'), B = VRC.ds[n].buoi[b], ten = ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Khánh', 'Linh', 'Minh', 'Ngọc', 'Phúc'];
         return ten.map(t => { const d = B.cau.map((_, k) => Math.random() < (k === 3 ? 0.45 : 0.85) ? 1 : 0); const g = B.muc.map((_, k) => { const r = B.cau.map((q, i) => q.g === k ? d[i] : null).filter(x => x !== null); return [r.reduce((a, x) => a + x, 0), r.length]; });
           const c = B.cau.map((q, i) => d[i] ? (q.t === 'dung_sai' ? (q.dung ? 'Đ' : 'S') : (q.t === 'xep' || q.t === 'thu_tu') ? q.the.map((_, j) => j).join(',') : 0)
@@ -465,7 +468,29 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
           '<h2 style="margin-top:18px">5. Kế hoạch buổi sau</h2><ol style="margin:0;padding-left:24px">' + kh.map(x => '<li style="margin:6px 0">' + esc(x) + '</li>').join('') + '</ol>' +
           '<div class="chan"><span class="nho">Chép rồi dán vào giáo án / sổ ghi chép</span><button class="phu2" id="chepKh" data-t="' + esc(khTxt2) + '">Chép kế hoạch</button></div></div></details></div>';
       }
+      const ds5 = {};   // dữ liệu vé 5 phút theo bài (null = trang chưa có ve5/data)
+      function ve5Phut(v) {
+        const [n, b] = v.split('-');
+        if (!(n in ds5)) {
+          fetch('ve5/data/bai' + n + '.json?v=2').then(r => r.json()).catch(() => null).then(d => { ds5[n] = d; ve(); });
+          return;
+        }
+        const nay = c.querySelector('#ngay').value === 'nay', ten = c.querySelector('#hienTen').checked;
+        const moi = {};
+        hang.filter(x => x.kq.v === v && (!nay || x.kq.ngay === homNay())).forEach(x => moi[x.ten.toLowerCase()] = x);
+        const r = Object.values(moi), N = r.length;
+        if (!N) { out.innerHTML = '<div class="the">Chưa có học viên nào nộp vé này' + (nay ? ' hôm nay' : '') + '.</div>'; return; }
+        const muc = (ds5[n] && ds5[n].buoi[b] && ds5[n].buoi[b].muc) || ['Mục tiêu 1', 'Mục tiêu 2'];
+        const dat = (x, k) => x.kq.g[k] && x.kq.g[k][0] === x.kq.g[k][1];
+        const TDG = { 3: 'Em làm được', 2: 'Em còn hơi lúng túng', 1: 'Em chưa hiểu' };
+        out.innerHTML = '<div class="the"><div class="chan" style="margin:0"><h2 style="margin:0">Vé 5 phút Bài ' + n + ' buổi ' + b + '</h2><div><span class="so-lon">' + N + '</span> <span class="nho">học viên đã nộp</span></div></div>' +
+          '<h2 style="margin-top:20px">Mục tiêu đạt (đúng hết các câu của mục tiêu)</h2>' + muc.map((m, k) => { const so = r.filter(x => dat(x, k)).length, p = Math.round(so * 100 / N); return '<div class="hang"><div>' + (k + 1) + '. ' + esc(m) + '<div class="thanh"><i style="width:' + p + '%"></i></div></div><b>' + so + '/' + N + '</b></div>'; }).join('') +
+          '<h2 style="margin-top:20px">Học viên tự đánh giá</h2>' + [3, 2, 1].map(k => '<div>' + TDG[k] + ': <b>' + r.filter(x => x.tdg === k).length + '</b></div>').join('') +
+          '<h2 style="margin-top:20px">Câu học viên tự nói</h2>' + r.map(x => '<div class="kq" style="display:block;background:#F1ECE2"><div class="zh" style="font-size:22px">' + esc(x.kq.noi || '') + '</div>' +
+            (ten ? '<div class="nho">' + esc(x.ten) + '<br>' + muc.map((m, k) => 'Mục tiêu ' + (k + 1) + ': ' + (x.kq.g[k] ? x.kq.g[k].join('/') : '')).join('<br>') + '<br>' + (TDG[x.tdg] || '') + '</div>' : '') + '</div>').join('') + '</div>';
+      }
       function ve() {
+        if (/-5p$/.test(c.querySelector('#ve').value)) return ve5Phut(c.querySelector('#ve').value);
         const v = c.querySelector('#ve').value, [n, b] = v.split('-'), B = VRC.ds[n].buoi[b];
         const nay = c.querySelector('#ngay').value === 'nay', ten = c.querySelector('#hienTen').checked;
         let r = hang.filter(x => x.ve === v && (!nay || x.kq.ngay === homNay()));
