@@ -127,7 +127,7 @@ function ghep(i){
 }
 function noi(){
  trang(2,'<h2>Trả lời về chính em.</h2><div class="hoi zh">你最喜欢哪件衣服？<br>它是谁买的？什么颜色？</div>'+
-  '<textarea id="tl" class="zh" placeholder="我最喜欢……"></textarea><div class="chan"><span></span><button class="chinh" id="ok" disabled>Xong</button></div>');
+  '<textarea id="tl" class="zh"></textarea><div class="chan"><span></span><button class="chinh" id="ok" disabled>Xong</button></div>');
  const t=M.querySelector('#tl'),b=M.querySelector('#ok');
  t.oninput=()=>b.disabled=!t.value.trim();
  b.onclick=()=>{const c=t.value.trim();S.noi=/[。？！.?!]$/.test(c)?c:c+'。';thay();};
