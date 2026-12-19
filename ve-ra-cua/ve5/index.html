@@ -116,7 +116,11 @@ function ghep(i){
  };
 }
 function noi(){
- trang(2,'<h2>Trả lời về chính em.</h2><div class="hoi zh">'+NOI.hoi.map(esc).join('<br>')+'</div>'+(NOI.dung&&NOI.dung.length?'<div class="nho" style="text-align:center;margin-top:10px;font-size:18px">Dùng trong câu trả lời:</div><div class="khung zh" style="text-align:center">'+NOI.dung.map(esc).join('<br>')+'</div>':'')+
+ const dg=NOI.dung||[];
+ const hang=(so,chu,css)=>'<div style="display:flex;gap:12px;align-items:baseline;'+css+'"><span style="min-width:1.6em;color:var(--mo)">'+so+'</span><span>'+esc(chu)+'</span></div>';
+ trang(2,'<h2>'+(dg.length?'Dùng '+(dg.length>1?'các mẫu':'mẫu')+' sau để trả lời câu hỏi':'Trả lời câu hỏi')+'</h2>'+
+  (dg.length?'<div class="khung zh" style="color:#C00000;font-weight:600;font-size:30px;line-height:1.6;margin:8px 0 22px">'+dg.map(esc).join('<br>')+'</div>':'')+
+  '<h2 style="margin-top:6px">Câu hỏi</h2><div class="zh" style="font-size:26px;line-height:1.5;margin-bottom:16px">'+NOI.hoi.map((h,i)=>hang(NOI.hoi.length>1?(i+1)+'.':'',h,'margin-bottom:8px')).join('')+'</div>'+
   '<textarea id="tl" class="zh"></textarea><div class="chan"><span></span><button class="chinh" id="ok" disabled>Xong</button></div>');
  const t=M.querySelector('#tl'),b=M.querySelector('#ok');
  t.oninput=()=>b.disabled=!t.value.trim();

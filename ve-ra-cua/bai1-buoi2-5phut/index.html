@@ -126,7 +126,7 @@ function ghep(i){
  };
 }
 function noi(){
- trang(2,'<h2>Trả lời về chính em.</h2><div class="hoi zh">你最喜欢哪件衣服？<br>它是谁买的？什么颜色？</div><div class="nho" style="text-align:center;margin-top:10px;font-size:18px">Dùng trong câu trả lời:</div><div class="khung zh" style="text-align:center">……给我买的<br>……色的</div>'+
+ trang(2,'<h2>Dùng các mẫu sau để trả lời câu hỏi</h2><div class="khung zh" style="color:#C00000;font-weight:600;font-size:30px;line-height:1.6;margin:8px 0 22px">……给我买的<br>……色的</div><h2 style="margin-top:6px">Câu hỏi</h2><div class="zh" style="font-size:26px;line-height:1.5;margin-bottom:16px"><div style="display:flex;gap:12px;align-items:baseline;margin-bottom:8px"><span style="min-width:1.6em;color:var(--mo)">1.</span><span>你最喜欢哪件衣服？</span></div><div style="display:flex;gap:12px;align-items:baseline;margin-bottom:8px"><span style="min-width:1.6em;color:var(--mo)">2.</span><span>它是谁买的？什么颜色？</span></div></div>'+
   '<textarea id="tl" class="zh"></textarea><div class="chan"><span></span><button class="chinh" id="ok" disabled>Xong</button></div>');
  const t=M.querySelector('#tl'),b=M.querySelector('#ok');
  t.oninput=()=>b.disabled=!t.value.trim();
