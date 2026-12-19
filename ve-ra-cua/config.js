@@ -6,5 +6,6 @@ window.VRC_CFG = {
   o_kq: 'entry.1486073296',          // entry.xxxx — câu "Kết quả" (dữ liệu máy đọc)
   o_tdg: 'entry.1197750277',          // entry.xxxx — câu "Tự đánh giá"
   o_tm: 'entry.37129613',          // entry.xxxx — câu "Thắc mắc"
+  sheet: '1QkSrZjgHYgIZ_2_4N-WfSrUxnsPwToLETCpwWSVC4I0',          // mã Google Sheet kết quả (điền để trang giáo viên tự tải, không cần dán link)
   bai_co: [1]          // các bài đã có dữ liệu (data/baiN.js)
 };

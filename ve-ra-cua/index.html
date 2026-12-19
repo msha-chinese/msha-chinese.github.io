@@ -338,7 +338,7 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
   /* ---------------- trang giáo viên ---------------- */
   function giaoVien() {
     document.getElementById('hTen').textContent = 'Vé ra cửa: trang giáo viên';
-    document.getElementById('hPhu').textContent = 'Kết quả cả lớp (đọc từ Google Sheet của cô)';
+    document.getElementById('hPhu').textContent = 'Chọn buổi và ngày, kết quả cả lớp tự hiện';
     const bai = CFG.bai_co || [1]; let i = 0;
     const tiep = () => { if (i < bai.length) return napBai(bai[i++], tiep); dung(); };
     tiep();
@@ -347,13 +347,13 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
       /* vé 5 phút (mã N-M-5p): đủ 18 bài x 2 buổi, tên mục tiêu đọc từ ve5/data khi cần */
       for (let n = 1; n <= 18; n++) for (const b of [1, 2]) ves.push([n + '-' + b + '-5p', 'Bài ' + n + ' buổi ' + b + ' (5 phút)']);
       M.innerHTML = '';
-      const c = $('<div class="the"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="nho">Vé</div><select id="ve">' + ves.map(v => '<option value="' + v[0] + '">' + v[1] + '</option>').join('') + '</select></div>' +
-        '<div><div class="nho">Ngày</div><select id="ngay"><option value="nay">Hôm nay</option><option value="all">Tất cả</option></select></div></div>' +
-        '<div style="margin-top:12px" class="nho">Mã Google Sheet (lưu trên máy này, không nằm trong trang)</div><input id="sid" placeholder="Dán link hoặc mã của Sheet kết quả">' +
-        '<div class="chan"><label class="nho"><input type="checkbox" id="hienTen" style="width:auto"> Hiện tên học viên</label><div style="display:flex;gap:8px"><button id="mau">Xem dữ liệu mẫu</button><button class="chinh" id="tai">Tải kết quả</button></div></div><div class="loi" id="loi"></div></div>');
+      const c = $('<div class="the"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="nho">Buổi</div><select id="ve">' + ves.map(v => '<option value="' + v[0] + '">' + v[1] + '</option>').join('') + '</select></div>' +
+        '<div><div class="nho">Ngày</div><select id="ngay"><option value="all">Chưa có dữ liệu</option></select></div></div>' +
+        '<div style="margin-top:12px' + (CFG.sheet ? ';display:none' : '') + '" class="nho">Mã Google Sheet (lưu trên máy này, không nằm trong trang)</div><input id="sid"' + (CFG.sheet ? ' style="display:none"' : '') + ' placeholder="Dán link hoặc mã của Sheet kết quả">' +
+        '<div class="chan"><label class="nho"><input type="checkbox" id="hienTen" style="width:auto" checked> Hiện tên học viên</label><div style="display:flex;gap:8px"><button id="mau">Xem dữ liệu mẫu</button><button class="chinh" id="tai">Tải kết quả</button></div></div><div class="loi" id="loi"></div></div>');
       M.appendChild(c);
       const out = $('<div></div>'); M.appendChild(out);
-      const sid = c.querySelector('#sid'); sid.value = localStorage.getItem('vrc_sheet') || '';
+      const sid = c.querySelector('#sid'); sid.value = CFG.sheet || localStorage.getItem('vrc_sheet') || '';
       const v0 = Q.get('ve'); if (v0) c.querySelector('#ve').value = v0;
       let hang = [], hen = null;
       const layId = (s) => { const m = s.match(/\/d\/([a-zA-Z0-9_-]{20,})/); return m ? m[1] : s.trim(); };
@@ -362,13 +362,23 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
         if (!id) { c.querySelector('#loi').textContent = 'Dán link Google Sheet kết quả trước đã.'; return; }
         localStorage.setItem('vrc_sheet', id); c.querySelector('#loi').textContent = '';
         const tai = () => fetch('https://docs.google.com/spreadsheets/d/' + id + '/gviz/tq?tqx=out:csv&_=' + Date.now())
-          .then(r => r.text()).then(t => { if (/^\s*</.test(t)) throw 0; hang = docCsv(t); ve(); })
+          .then(r => r.text()).then(t => { if (/^\s*</.test(t)) throw 0; hang = docCsv(t); capNhatNgay(); ve(); })
           .catch(() => { c.querySelector('#loi').textContent = 'Không đọc được Sheet. Kiểm tra Sheet đã chia sẻ "Bất kỳ ai có đường liên kết đều xem được".'; });
         tai(); clearInterval(hen); hen = setInterval(tai, 15000);
       };
-      c.querySelector('#mau').onclick = () => { clearInterval(hen); hang = mau(c.querySelector('#ve').value); ve(); };
-      ['ve', 'ngay', 'hienTen'].forEach(x => c.querySelector('#' + x).onchange = ve);
+      c.querySelector('#mau').onclick = () => { clearInterval(hen); hang = mau(c.querySelector('#ve').value); capNhatNgay(); ve(); };
+      c.querySelector('#ve').onchange = () => { capNhatNgay(); ve(); };
+      ['ngay', 'hienTen'].forEach(x => c.querySelector('#' + x).onchange = ve);
+      /* danh sách ngày lấy từ chính dữ liệu đã tải của vé đang chọn; mặc định hôm nay nếu có, không thì ngày mới nhất */
+      function capNhatNgay() {
+        const sel = c.querySelector('#ngay'), v = c.querySelector('#ve').value, giu = sel.value;
+        const dem = {}; hang.filter(x => (x.kq.v || x.ve) === v && x.kq.ngay).forEach(x => { dem[x.kq.ngay] = (dem[x.kq.ngay] || 0) + 1; });
+        const ds = Object.keys(dem).sort().reverse(), dmy = (d) => d.split('-').reverse().join('/');
+        sel.innerHTML = (ds.length ? '<option value="all">Tất cả ngày</option>' : '<option value="all">Chưa có dữ liệu</option>') + ds.map(d => '<option value="' + d + '">' + dmy(d) + (d === homNay() ? ' (hôm nay)' : '') + ' – ' + dem[d] + ' bài nộp</option>').join('');
+        sel.value = ds.includes(giu) ? giu : (ds.includes(homNay()) ? homNay() : (ds[0] || 'all'));
+      }
 
+      if (sid.value) setTimeout(() => c.querySelector('#tai').click(), 0);
       function docCsv(t) {
         const r = []; let f = [], s = '', q = false;
         for (let k = 0; k < t.length; k++) {
@@ -475,11 +485,11 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
           fetch('ve5/data/bai' + n + '.json?v=2').then(r => r.json()).catch(() => null).then(d => { ds5[n] = d; ve(); });
           return;
         }
-        const nay = c.querySelector('#ngay').value === 'nay', ten = c.querySelector('#hienTen').checked;
+        const ng = c.querySelector('#ngay').value, nay = ng !== 'all', ten = c.querySelector('#hienTen').checked;
         const moi = {};
-        hang.filter(x => x.kq.v === v && (!nay || x.kq.ngay === homNay())).forEach(x => moi[x.ten.toLowerCase()] = x);
-        const r = Object.values(moi), N = r.length;
-        if (!N) { out.innerHTML = '<div class="the">Chưa có học viên nào nộp vé này' + (nay ? ' hôm nay' : '') + '.</div>'; return; }
+        hang.filter(x => x.kq.v === v && (!nay || x.kq.ngay === ng)).forEach(x => moi[x.ten.toLowerCase()] = x);
+        const r = Object.values(moi).sort((p, q) => p.ten.localeCompare(q.ten, 'vi')), N = r.length;
+        if (!N) { out.innerHTML = '<div class="the">Chưa có học viên nào nộp vé này' + (nay ? ' trong ngày đã chọn' : '') + '.</div>'; return; }
         const muc = (ds5[n] && ds5[n].buoi[b] && ds5[n].buoi[b].muc) || ['Mục tiêu 1', 'Mục tiêu 2'];
         const dat = (x, k) => x.kq.g[k] && x.kq.g[k][0] === x.kq.g[k][1];
         const TDG = { 3: 'Em làm được', 2: 'Em còn hơi lúng túng', 1: 'Em chưa hiểu' };
@@ -487,15 +497,15 @@ window.VRC = { ds: {}, them(d) { this.ds[d.bai] = d; } };
           '<h2 style="margin-top:20px">Mục tiêu đạt (đúng hết các câu của mục tiêu)</h2>' + muc.map((m, k) => { const so = r.filter(x => dat(x, k)).length, p = Math.round(so * 100 / N); return '<div class="hang"><div>' + (k + 1) + '. ' + esc(m) + '<div class="thanh"><i style="width:' + p + '%"></i></div></div><b>' + so + '/' + N + '</b></div>'; }).join('') +
           '<h2 style="margin-top:20px">Học viên tự đánh giá</h2>' + [3, 2, 1].map(k => '<div>' + TDG[k] + ': <b>' + r.filter(x => x.tdg === k).length + '</b></div>').join('') +
           '<h2 style="margin-top:20px">Câu học viên tự nói</h2>' + r.map(x => '<div class="kq" style="display:block;background:#F1ECE2"><div class="zh" style="font-size:22px">' + esc(x.kq.noi || '') + '</div>' +
-            (ten ? '<div class="nho">' + esc(x.ten) + '<br>' + muc.map((m, k) => 'Mục tiêu ' + (k + 1) + ': ' + (x.kq.g[k] ? x.kq.g[k].join('/') : '')).join('<br>') + '<br>' + (TDG[x.tdg] || '') + '</div>' : '') + '</div>').join('') + '</div>';
+            (ten ? '<div class="nho">' + esc(x.ten) + '<br>' + muc.map((m, k) => 'Mục tiêu ' + (k + 1) + ': ' + (x.kq.g[k] ? x.kq.g[k].join('/') + (dat(x, k) ? ' ✓' : ' ↻ cần ôn') : '')).join('<br>') + '<br>' + (TDG[x.tdg] || '') + '</div>' : '') + '</div>').join('') + '</div>';
       }
       function ve() {
         if (/-5p$/.test(c.querySelector('#ve').value)) return ve5Phut(c.querySelector('#ve').value);
         const v = c.querySelector('#ve').value, [n, b] = v.split('-'), B = VRC.ds[n].buoi[b];
-        const nay = c.querySelector('#ngay').value === 'nay', ten = c.querySelector('#hienTen').checked;
-        let r = hang.filter(x => x.ve === v && (!nay || x.kq.ngay === homNay()));
+        const ng = c.querySelector('#ngay').value, nay = ng !== 'all', ten = c.querySelector('#hienTen').checked;
+        let r = hang.filter(x => x.ve === v && (!nay || x.kq.ngay === ng));
         const moi = {}; r.forEach(x => moi[x.ten.toLowerCase()] = x); r = Object.values(moi);
-        if (!r.length) { out.innerHTML = '<div class="the">Chưa có học viên nào nộp vé này' + (nay ? ' hôm nay' : '') + '.</div>'; return; }
+        if (!r.length) { out.innerHTML = '<div class="the">Chưa có học viên nào nộp vé này' + (nay ? ' trong ngày đã chọn' : '') + '.</div>'; return; }
         const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
         const gDat = B.muc.map((_, k) => r.filter(x => x.kq.g[k] && x.kq.g[k][0] === x.kq.g[k][1]).length);
         const cDung = B.cau.map((_, k) => r.filter(x => x.kq.d[k]).length);
