@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Phát âm cơ bản tiếng Trung · Ms Ha Chinese</title>
+<link rel="icon" href="logo-tho.webp">
+<style>
+:root{--x:#2f6b45;--muc:#23202e;--phu:#6b6678;--vien:#e3e9e0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color:var(--muc);
+  background:radial-gradient(circle at 1px 1px,#cfe6c2 1.2px,transparent 1.5px) 0 0/22px 22px,#e8f5df}
+.the{width:min(420px,100%);background:#fff;border:1px solid var(--vien);border-radius:20px;padding:28px 24px;box-shadow:0 8px 28px #2f6b4518;text-align:center}
+.tho{width:72px;height:72px}
+.chu{height:22px;display:block;margin:6px auto 0}
+h1{font-size:26px;font-weight:600;line-height:1.25;margin:14px 0 4px}h1 em{font-style:normal;color:var(--x)}
+p{margin:0;color:var(--phu);font-size:16px;line-height:1.5}
+form{margin-top:22px;text-align:left}
+label{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
+input{width:100%;height:50px;border:1px solid #cfdccb;border-radius:12px;padding:0 14px;font-size:18px;font-family:inherit;letter-spacing:.03em}
+input:focus{outline:2px solid #9fd08a;border-color:var(--x)}
+button{width:100%;height:50px;margin-top:12px;border:0;border-radius:999px;background:var(--x);color:#fff;font-size:17px;font-weight:600;font-family:inherit;cursor:pointer}
+button[disabled]{opacity:.6}
+.loi{min-height:24px;margin-top:10px;color:#b3261e;font-size:16px;text-align:center}
+.goi-y{margin-top:16px;font-size:15px;color:var(--phu);text-align:center;line-height:1.5}
+</style></head><body>
+<main class="the">
+  <img class="tho" src="logo-tho.webp" alt=""><img class="chu" src="chu-ms-ha.webp" alt="Ms Ha Chinese">
+  <h1>Phát âm cơ bản <em>tiếng Trung</em></h1>
+  <p>Trang dành cho học viên của cô Hà.</p>
+  <form id="f">
+    <label for="mk">Mật khẩu</label>
+    <input id="mk" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="ví dụ: hs01-ab3k9m" required>
+    <button id="nut">Vào học</button>
+    <div class="loi" id="loi"></div>
+  </form>
+  <div class="goi-y">Chưa có mật khẩu?<br>Nhắn cô Hà qua Zalo để được cấp.</div>
+</main>
+<script>
+const $ = s => document.querySelector(s), loi = t => { $("#loi").textContent = t; };
+const tu64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function sw() {
+  if (!("serviceWorker" in navigator)) throw new Error("tb");
+  await navigator.serviceWorker.register("sw.js");
+  await navigator.serviceWorker.ready;
+  if (!navigator.serviceWorker.controller) await new Promise(ok => { navigator.serviceWorker.addEventListener("controllerchange", ok, {once: true}); setTimeout(ok, 3000); });
+  return navigator.serviceWorker.controller || (await navigator.serviceWorker.ready).active;
+}
+const gui = (w, d) => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = e => ok(e.data); w.postMessage(d, [c.port2]); });
+(async () => {
+  let w; try { w = await sw(); } catch (e) { loi("Trình duyệt này chưa hỗ trợ. Em mở bằng Chrome hoặc Safari bản mới nhé."); $("#nut").disabled = true; return; }
+  const q = location.search;
+  if (q.includes("thoat")) { await gui(w, {thoat: 1}); history.replaceState(null, "", location.pathname); loi(""); }
+  else if (await gui(w, {hoi: 1})) { location.replace("app.html" + location.hash); return; }
+  $("#f").onsubmit = async ev => {
+    ev.preventDefault(); const mk = $("#mk").value.trim().toLowerCase().normalize("NFC"); if (!mk) return;
+    $("#nut").disabled = true; $("#nut").textContent = "Đang kiểm tra…"; loi("");
+    try {
+      const kj = await (await fetch("khoa.json", {cache: "no-store"})).json();
+      const id = mk.split("-")[0], x = kj.ds[id];
+      if (!x) throw new Error("sai");
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(mk), "PBKDF2", false, ["deriveKey"]);
+      const kk = await crypto.subtle.deriveKey({name: "PBKDF2", salt: tu64(x.s), iterations: kj.iter, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+      const K = await crypto.subtle.decrypt({name: "AES-GCM", iv: tu64(x.iv)}, kk, tu64(x.c));
+      await gui(w, {k: K});
+      location.replace("app.html" + location.hash);
+    } catch (e) { loi("Mật khẩu chưa đúng. Em kiểm tra lại nhé."); $("#nut").disabled = false; $("#nut").textContent = "Vào học"; }
+  };
+})();
+</script></body></html>
