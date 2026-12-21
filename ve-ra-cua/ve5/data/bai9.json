@@ -155,12 +155,12 @@
     },
     {
      "g": 1,
-     "hoi": "Nghe hội thoại. Thời tiết thế nào?",
+     "hoi": "Nghe hội thoại. Vận động viên chạy thế nào?",
      "am": "ve5_b9_2.mp3",
      "lc": [
-      "Mưa càng lúc càng to",
-      "Mưa nhỏ dần",
-      "Trời đã tạnh"
+      "Càng chạy càng nhanh",
+      "Càng chạy càng chậm",
+      "Chạy một lúc thì dừng"
      ]
     }
    ],

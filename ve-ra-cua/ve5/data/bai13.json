@@ -53,8 +53,8 @@
      "hoi": "Nghe câu hỏi rồi chọn câu trả lời phù hợp.",
      "am": "ve5_b13_1.mp3",
      "lc": [
-      "我已经把水果放进冰箱里了",
-      "我喜欢吃苹果",
+      "我把手机放在桌子上了",
+      "我的手机是新买的",
       "我昨天去超市买的"
      ]
     }
@@ -150,12 +150,12 @@
     },
     {
      "g": 1,
-     "hoi": "Nghe hội thoại. B thích làm gì?",
+     "hoi": "Nghe hội thoại. B buổi sáng làm gì?",
      "am": "ve5_b13_2.mp3",
      "lc": [
-      "Vừa nghe nhạc vừa làm bài",
-      "Chỉ nghe nhạc, không làm bài",
-      "Làm xong bài mới nghe nhạc"
+      "Vừa ăn sáng vừa xem tin tức",
+      "Ăn xong mới xem tin tức",
+      "Chỉ xem tin tức, không ăn"
      ]
     }
    ],

@@ -151,12 +151,12 @@
     },
     {
      "g": 1,
-     "hoi": "Nghe hội thoại. B muốn ăn gì?",
+     "hoi": "Nghe hội thoại. Ai không đi?",
      "am": "ve5_b4_2.mp3",
      "lc": [
-      "Sủi cảo và thịt cừu",
-      "Chỉ ăn thịt cừu",
-      "Chỉ ăn sủi cảo"
+      "Tiểu Vương",
+      "Tất cả mọi người",
+      "Người nói"
      ]
     }
    ],

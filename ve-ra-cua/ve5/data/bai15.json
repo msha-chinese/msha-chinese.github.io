@@ -50,12 +50,12 @@
     },
     {
      "g": 1,
-     "hoi": "Nghe hội thoại. Cô giáo chọn sách dựa vào gì?",
+     "hoi": "Nghe hội thoại. B chọn điện thoại dựa vào gì?",
      "am": "ve5_b15_1.mp3",
      "lc": [
-      "Sở thích của học sinh",
-      "Thành tích của học sinh",
-      "Giá của quyển sách"
+      "Dựa vào giá",
+      "Dựa vào màu sắc",
+      "Dựa vào lời bạn bè"
      ]
     }
    ],
@@ -150,12 +150,12 @@
     },
     {
      "g": 1,
-     "hoi": "Nghe hội thoại. B có phải đợi lâu không?",
+     "hoi": "Nghe hội thoại. Bạn của B đâu?",
      "am": "ve5_b15_2.mp3",
      "lc": [
-      "Không lâu, anh ấy về ngay",
-      "Đợi cả buổi sáng",
-      "Anh ấy không quay lại"
+      "Đi mua cà phê, sắp đến",
+      "Đã về nhà",
+      "Đang ngủ"
      ]
     }
    ],

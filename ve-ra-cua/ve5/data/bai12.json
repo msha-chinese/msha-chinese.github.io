@@ -50,12 +50,12 @@
     },
     {
      "g": 1,
-     "hoi": "Nghe hội thoại. Bên ngoài thế nào?",
+     "hoi": "Nghe hội thoại. Thời tiết bên ngoài thế nào?",
      "am": "ve5_b12_1.mp3",
      "lc": [
-      "Nổi gió",
-      "Mưa",
-      "Nắng"
+      "Trời lạnh dần lên",
+      "Trời nóng dần lên",
+      "Trời đang mưa"
      ]
     }
    ],

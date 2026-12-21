@@ -53,9 +53,9 @@
      "hoi": "Nghe hội thoại. Khi nào họp?",
      "am": "ve5_b11_1.mp3",
      "lc": [
-      "10 giờ sáng ngày kia",
-      "10 giờ sáng ngày mai",
-      "10 giờ tối ngày kia"
+      "3 giờ chiều ngày mai",
+      "3 giờ chiều ngày kia",
+      "9 giờ sáng ngày mai"
      ]
     }
    ],
@@ -155,7 +155,7 @@
      "hoi": "Nghe hội thoại. B đã làm xong việc gì?",
      "am": "ve5_b11_2.mp3",
      "lc": [
-      "Viết xong email",
+      "Viết xong báo cáo",
       "Làm xong bài tập",
       "Gọi xong điện thoại"
      ]
