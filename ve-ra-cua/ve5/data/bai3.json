@@ -47,6 +47,16 @@
       "忙完了",
       "忙好了"
      ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. Hôm nay B thế nào?",
+     "am": "ve5_b3_1.mp3",
+     "lc": [
+      "Rất bận, chưa ăn cơm",
+      "Rất mệt nên đi ngủ",
+      "Đói nhưng đã ăn xong"
+     ]
     }
    ],
    "ghep": [
@@ -138,6 +148,16 @@
       "六点就到了",
       "六点才到",
       "六点还没到"
+     ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. B mấy giờ đi ngủ?",
+     "am": "ve5_b3_2.mp3",
+     "lc": [
+      "12 giờ đêm, khá muộn",
+      "10 giờ tối, khá sớm",
+      "2 giờ sáng"
      ]
     }
    ],

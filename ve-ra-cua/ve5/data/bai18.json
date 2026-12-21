@@ -47,6 +47,16 @@
       "大概七天八",
       "大概七十八天"
      ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. B học tiếng Trung bao lâu rồi?",
+     "am": "ve5_b18_1.mp3",
+     "lc": [
+      "Khoảng 2 đến 3 năm",
+      "Khoảng 3 đến 4 năm",
+      "Mới 2 tháng"
+     ]
     }
    ],
    "ghep": [
@@ -138,6 +148,16 @@
       "只要你同意",
       "只有你同意",
       "只要同意你"
+     ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. Khi nào họ đi leo núi?",
+     "am": "ve5_b18_2.mp3",
+     "lc": [
+      "Chỉ cần không mưa là đi",
+      "Chỉ đi khi trời nắng to",
+      "Dù mưa vẫn đi"
      ]
     }
    ],

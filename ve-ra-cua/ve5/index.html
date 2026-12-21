@@ -28,6 +28,7 @@ button:disabled{cursor:default;color:var(--chu)}
 .lc{display:block;width:100%;margin:10px 0;font-size:30px}
 .dung{background:var(--xanh2)!important;border-color:var(--xanh)!important;color:var(--xanh)!important}
 .sai{background:var(--do2)!important;border-color:var(--do)!important;color:var(--do)!important}
+.nghe{text-align:center;margin:10px 0 14px}.nghe-nut{width:100%;min-height:76px;font-size:24px}
 .anh{display:block;width:100%;height:250px;object-fit:contain;border-radius:14px;background:#F1ECE2;margin-bottom:6px}
 .nghia{font-size:28px;font-weight:700;text-align:center;margin:12px 0}
 .o{min-height:84px;border:2px dashed #CDBFA6;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
@@ -81,8 +82,9 @@ function mo(){
 }
 function nhan(i){
  const q=NHAN[i];
- trang(0,'<h2>'+q.hoi+' <span class="nho">Câu '+(i+1)+'/'+NHAN.length+'</span></h2>'+(q.anh?'<img class="anh" alt="" src="../img/bai'+(q.anh_bai||BAI)+'_'+q.anh+'.jpg">':'<div class="nghia">'+q.nghia+'</div>')+'<div id="ds"></div>');
+ trang(0,'<h2>'+q.hoi+' <span class="nho">Câu '+(i+1)+'/'+NHAN.length+'</span></h2>'+(q.am?'<div class="nghe"><button class="chinh nghe-nut" id="nghe">🔊 Bấm để nghe</button><div class="nho" style="margin-top:6px">Bấm nghe lại bao nhiêu lần cũng được.</div></div>':q.anh?'<img class="anh" alt="" src="../img/bai'+(q.anh_bai||BAI)+'_'+q.anh+'.jpg">':'<div class="nghia">'+q.nghia+'</div>')+'<div id="ds"></div>');
  const ds=M.querySelector('#ds');
+ if(q.am){const a=new Audio('audio/'+q.am),bn=M.querySelector('#nghe');bn.onclick=()=>{a.pause();a.currentTime=0;a.play().catch(()=>{});bn.textContent='🔊 Nghe lại';};a.onended=()=>{bn.textContent='🔊 Nghe lại';};}
  const nut=tron([0,1,2]).map(k=>{const b=el('<button class="lc zh">'+q.lc[k]+'</button>');b.dataset.k=k;ds.appendChild(b);return b;});
  nut.forEach(b=>b.onclick=()=>{
   nut.forEach(x=>x.disabled=true);const ok=b.dataset.k==='0';
@@ -194,6 +196,7 @@ fetch('data/bai'+BAI+'.json?v=1').then(r=>r.json()).then(d=>{
  MUC=v.muc;NHAN=v.nhan;GHEP=v.ghep;NOI=v.noi;
  document.getElementById('hTen').textContent='Vé ra cửa Bài '+BAI+', buổi '+BUOI;
  document.title='Vé ra cửa Bài '+BAI+', buổi '+BUOI;
+ (NHAN.filter(q=>q.am)).forEach(q=>{new Audio('audio/'+q.am).load();});
  (NHAN.filter(q=>q.anh)).forEach(q=>{new Image().src='../img/bai'+(q.anh_bai||BAI)+'_'+q.anh+'.jpg';});
  mo();
 }).catch(()=>{M.innerHTML='<h1>Chưa có vé này</h1><p>Em kiểm tra lại link cô gửi nhé.</p>';});

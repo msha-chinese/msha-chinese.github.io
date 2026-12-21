@@ -47,6 +47,16 @@
       "跟哥哥高一样",
       "一样跟哥哥高"
      ]
+    },
+    {
+     "g": 0,
+     "hoi": "Nghe hội thoại. B định đi đâu, làm gì?",
+     "am": "ve5_b4_1.mp3",
+     "lc": [
+      "Đi thảo nguyên cưỡi ngựa",
+      "Đi biển bơi lội",
+      "Ở nhà nghỉ ngơi"
+     ]
     }
    ],
    "ghep": [
@@ -137,6 +147,16 @@
       "除了我以外",
       "我以外除了",
       "除了以外我"
+     ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. B muốn ăn gì?",
+     "am": "ve5_b4_2.mp3",
+     "lc": [
+      "Sủi cảo và thịt cừu",
+      "Chỉ ăn thịt cừu",
+      "Chỉ ăn sủi cảo"
      ]
     }
    ],

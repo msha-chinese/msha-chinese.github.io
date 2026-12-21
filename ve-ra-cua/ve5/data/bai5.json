@@ -47,6 +47,16 @@
       "张张好看都",
       "都张张好看"
      ]
+    },
+    {
+     "g": 0,
+     "hoi": "Nghe câu hỏi rồi chọn câu trả lời phù hợp.",
+     "am": "ve5_b5_1.mp3",
+     "lc": [
+      "好啊，我们走吧",
+      "我昨天去了公司",
+      "这张照片很好看"
+     ]
     }
    ],
    "ghep": [
@@ -136,6 +146,16 @@
       "下了课就回家",
       "下了课才回家",
       "就下了课回家"
+     ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. Sau giờ làm B làm gì?",
+     "am": "ve5_b5_2.mp3",
+     "lc": [
+      "Ăn xong là đi tập thể dục",
+      "Tập thể dục xong mới ăn",
+      "Về nhà đi ngủ ngay"
      ]
     }
    ],

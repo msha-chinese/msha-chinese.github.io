@@ -47,6 +47,16 @@
       "他向学习",
       "向学习他"
      ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. B học nấu ăn từ ai?",
+     "am": "ve5_b17_1.mp3",
+     "lc": [
+      "Mẹ",
+      "Bà",
+      "Bạn học"
+     ]
     }
    ],
    "ghep": [
@@ -138,6 +148,16 @@
       "才能提高",
       "就能提高",
       "能才提高"
+     ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. Làm thế nào nói tốt tiếng Trung?",
+     "am": "ve5_b17_2.mp3",
+     "lc": [
+      "Phải nói nhiều",
+      "Chỉ cần đọc sách",
+      "Chỉ cần xem phim"
      ]
     }
    ],

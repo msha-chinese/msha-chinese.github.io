@@ -47,6 +47,16 @@
       "如果很忙",
       "不如果忙"
      ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. Nếu mưa thì họ làm gì?",
+     "am": "ve5_b6_1.mp3",
+     "lc": [
+      "Đi bằng tàu cao tốc",
+      "Không đi nữa",
+      "Đi bộ"
+     ]
     }
    ],
    "ghep": [
@@ -135,6 +145,16 @@
       "检票",
       "检查",
       "买票"
+     ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. Người ở ga thế nào?",
+     "am": "ve5_b6_2.mp3",
+     "lc": [
+      "Càng lúc càng đông",
+      "Càng lúc càng ít",
+      "Vẫn như cũ"
      ]
     }
    ],

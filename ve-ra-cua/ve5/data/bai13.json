@@ -47,6 +47,16 @@
       "把冰箱放进酒",
       "把酒放冰箱进"
      ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe câu hỏi rồi chọn câu trả lời phù hợp.",
+     "am": "ve5_b13_1.mp3",
+     "lc": [
+      "我已经把水果放进冰箱里了",
+      "我喜欢吃苹果",
+      "我昨天去超市买的"
+     ]
     }
    ],
    "ghep": [
@@ -136,6 +146,16 @@
       "一边走一边唱",
       "一起走一起唱",
       "一边走一起唱"
+     ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. B thích làm gì?",
+     "am": "ve5_b13_2.mp3",
+     "lc": [
+      "Vừa nghe nhạc vừa làm bài",
+      "Chỉ nghe nhạc, không làm bài",
+      "Làm xong bài mới nghe nhạc"
      ]
     }
    ],

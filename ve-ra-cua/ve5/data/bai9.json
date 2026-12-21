@@ -47,6 +47,16 @@
       "不听懂",
       "听没懂"
      ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. B gặp vấn đề gì?",
+     "am": "ve5_b9_1.mp3",
+     "lc": [
+      "Không hiểu vì anh ấy nói quá nhanh",
+      "Không nghe rõ vì quá ồn",
+      "Hiểu hết nhưng không nhớ"
+     ]
     }
    ],
    "ghep": [
@@ -141,6 +151,16 @@
       "越看越着急",
       "越看越高兴",
       "越看越舒服"
+     ]
+    },
+    {
+     "g": 1,
+     "hoi": "Nghe hội thoại. Thời tiết thế nào?",
+     "am": "ve5_b9_2.mp3",
+     "lc": [
+      "Mưa càng lúc càng to",
+      "Mưa nhỏ dần",
+      "Trời đã tạnh"
      ]
     }
    ],

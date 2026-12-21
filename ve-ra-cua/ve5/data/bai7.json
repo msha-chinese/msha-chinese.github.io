@@ -47,6 +47,16 @@
       "站着看电视",
       "走着看电视"
      ]
+    },
+    {
+     "g": 0,
+     "hoi": "Nghe hội thoại. Giá hai cái áo thế nào?",
+     "am": "ve5_b7_1.mp3",
+     "lc": [
+      "Cái này đắt hơn cái kia một chút",
+      "Hai cái giá bằng nhau",
+      "Cái kia đắt hơn nhiều"
+     ]
     }
    ],
    "ghep": [
@@ -137,6 +147,16 @@
       "而且很便宜",
       "但是很便宜",
       "所以很便宜"
+     ]
+    },
+    {
+     "g": 0,
+     "hoi": "Nghe hội thoại. Hoa quả tổng cộng bao nhiêu?",
+     "am": "ve5_b7_2.mp3",
+     "lc": [
+      "68 tệ 5 hào",
+      "86 tệ 5 hào",
+      "58 tệ 5 hào"
      ]
     }
    ],
