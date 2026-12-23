@@ -1,5 +1,5 @@
 /* Bộ giải mã: chặn mọi yêu cầu app.html và media/..., tải bản mã rồi giải bằng khóa trong máy học sinh. */
-const PHIEN = "v1";
+const PHIEN = "v2";
 let K = null;
 const nho = new Map(); let nhoCo = 0; const NHO_MAX = 80 * 1048576;
 const LOAI = {html: "text/html; charset=utf-8", mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4", webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", gif: "image/gif", svg: "image/svg+xml", json: "application/json"};
@@ -17,11 +17,13 @@ self.addEventListener("message", e => {
   else if (e.data && e.data.hoi) e.waitUntil(layK().then(k => tra(!!k)));
 });
 async function giai(rel, url) {
-  if (nho.has(rel)) { const b = nho.get(rel); nho.delete(rel); nho.set(rel, b); return b; }
+  const trang = rel.endsWith(".html");   // trang: luôn hỏi mạng bản mới nhất, không giữ trong bộ nhớ
+  if (!trang && nho.has(rel)) { const b = nho.get(rel); nho.delete(rel); nho.set(rel, b); return b; }
   const k = await layK(); if (!k) return "khoa";
-  const r = await fetch(url, {cache: "default"}); if (!r.ok) return r.status;
+  const r = trang ? await fetch(url, {cache: "no-cache"}).catch(() => fetch(url, {cache: "force-cache"})) : await fetch(url, {cache: "default"}); if (!r.ok) return r.status;
   const buf = new Uint8Array(await r.arrayBuffer());
   let b; try { b = new Uint8Array(await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.subarray(0, 12)}, k, buf.subarray(12))); } catch (x) { return "sai"; }
+  if (trang) return b;
   nho.set(rel, b); nhoCo += b.length;
   while (nhoCo > NHO_MAX && nho.size > 1) { const [k0, v0] = nho.entries().next().value; nho.delete(k0); nhoCo -= v0.length; }
   return b;
