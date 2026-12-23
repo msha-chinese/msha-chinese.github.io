@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
   if (rel !== "app.html" && !rel.startsWith("media/")) return;
   e.respondWith((async () => {
     const b = await giai(rel, goc + rel.split("/").map(encodeURIComponent).join("/"));
-    if (b === "khoa" || b === "sai") return rel === "app.html" ? Response.redirect(goc + "?dang-nhap", 302) : new Response("", {status: 403});
+    if (b === "khoa" || b === "sai") return rel.endsWith(".html") ? Response.redirect(goc + "?dang-nhap", 302) : new Response("", {status: 403});
     if (typeof b === "number") return new Response("", {status: b});
     const loai = LOAI[(rel.split(".").pop() || "").toLowerCase()] || "application/octet-stream";
     const h = {"Content-Type": loai, "Accept-Ranges": "bytes", "Cache-Control": "no-store"};
